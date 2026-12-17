@@ -1,0 +1,1730 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="kuning">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Ada Pesan Buat Kamu 🎉</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&family=VT323&display=swap" rel="stylesheet" />
+
+  <style>
+    :root,
+    [data-theme="kuning"] {
+      --bg-base:#fff8d6;--bg-grid:#f2e49e;--card-bg:#fffdf4;--titlebar-bg:#ffd875;--titlebar-accent:#ffebb0;
+      --accent-main:#ff8da1;--accent-main-dark:#e6687f;--accent-btn:#ffd166;--accent-btn-hover:#ffbe3b;
+      --accent-sec:#a8e6cf;--border-color:#5c4033;--shadow-color:#dec07a;--text-main:#4a3525;--text-soft:#7b5d47;
+      --env-body:#fff3bf;--env-flap:#ffe48f;--flower-petal:#ffe066;--flower-center:#f4a261;
+      --tape-color:rgba(255,182,193,0.72);
+    }
+    [data-theme="pink"] {
+      --bg-base:#ffeaf1;--bg-grid:#f8cbd9;--card-bg:#fff9fb;--titlebar-bg:#ffb3c6;--titlebar-accent:#ffd4df;
+      --accent-main:#ff6b93;--accent-main-dark:#e04b74;--accent-btn:#ff9ebb;--accent-btn-hover:#ff7fa6;
+      --accent-sec:#c8e7ff;--border-color:#5e3440;--shadow-color:#e4a8ba;--text-main:#4d2833;--text-soft:#7d4e5c;
+      --env-body:#ffd9e4;--env-flap:#ffc2d4;--flower-petal:#ffc2d4;--flower-center:#ffd166;
+      --tape-color:rgba(255,224,130,0.75);
+    }
+    [data-theme="biru"] {
+      --bg-base:#e6f4ff;--bg-grid:#c3e2fa;--card-bg:#f8fcff;--titlebar-bg:#9ad0f5;--titlebar-accent:#c9e7fc;
+      --accent-main:#ff8fa3;--accent-main-dark:#e46b82;--accent-btn:#80c4f4;--accent-btn-hover:#5cb0ee;
+      --accent-sec:#ffe699;--border-color:#2b455b;--shadow-color:#9cc2de;--text-main:#243b4f;--text-soft:#506d87;
+      --env-body:#d6eeff;--env-flap:#b9e1ff;--flower-petal:#ffffff;--flower-center:#ffd166;
+      --tape-color:rgba(255,196,210,0.72);
+    }
+    [data-theme="lavender"] {
+      --bg-base:#f3ecff;--bg-grid:#decefc;--card-bg:#fcfaff;--titlebar-bg:#cfb4ff;--titlebar-accent:#e5d6ff;
+      --accent-main:#ff8fb1;--accent-main-dark:#e26a8f;--accent-btn:#bda0f7;--accent-btn-hover:#a782f2;
+      --accent-sec:#ffe59e;--border-color:#46325e;--shadow-color:#beabe0;--text-main:#38264f;--text-soft:#6a5485;
+      --env-body:#e7dcff;--env-flap:#d5c1ff;--flower-petal:#e5d4ff;--flower-center:#ffd166;
+      --tape-color:rgba(255,224,160,0.75);
+    }
+    [data-theme="mint"] {
+      --bg-base:#e9fbf2;--bg-grid:#c2eed9;--card-bg:#f7fffa;--titlebar-bg:#95e6c0;--titlebar-accent:#c5f3dc;
+      --accent-main:#ff8fa3;--accent-main-dark:#e06b80;--accent-btn:#7edcb2;--accent-btn-hover:#5bc998;
+      --accent-sec:#ffe28a;--border-color:#2b4d3e;--shadow-color:#96ceb4;--text-main:#223e32;--text-soft:#4e7463;
+      --env-body:#d5f6e6;--env-flap:#b4ebd0;--flower-petal:#fff6cc;--flower-center:#f4a261;
+      --tape-color:rgba(255,198,212,0.75);
+    }
+
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+    html,body{width:100%;min-height:100dvh;overflow-x:hidden;font-family:'Nunito',system-ui,-apple-system,sans-serif;color:var(--text-main);background-color:var(--bg-base);transition:background-color .3s ease;}
+    body{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:66px 14px calc(130px + env(safe-area-inset-bottom));}
+    .hidden{display:none !important;}
+    .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+    #confetti-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60;}
+
+    /* === PEMANDANGAN PANTAI === */
+    .beach-scene{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+    .sky-layer{position:absolute;inset:0;background:linear-gradient(180deg,#58b6ff 0%,#86d3ff 28%,#bfe9ff 52%,#e6f7ff 66%,#fff7e6 74%);}
+    .beach-sun{position:absolute;top:14px;right:18px;width:120px;height:120px;filter:drop-shadow(0 0 18px rgba(255,214,102,.65));}
+    .beach-sun .sun-rays{transform-origin:70px 70px;animation:spinSlow 26s linear infinite;}
+    @keyframes spinSlow{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+    .beach-cloud{position:absolute;opacity:.96;filter:drop-shadow(0 6px 0 rgba(70,130,180,.08));}
+    .cloud-a{top:8%;width:150px;left:-180px;animation:driftRight 42s linear infinite;}
+    .cloud-b{top:20%;width:110px;left:-160px;animation:driftRight 56s linear infinite 8s;}
+    .cloud-c{top:4%;width:90px;left:-140px;animation:driftRight 48s linear infinite 20s;}
+    .cloud-d{top:30%;width:130px;left:-200px;animation:driftRight 64s linear infinite 12s;}
+    @keyframes driftRight{0%{transform:translateX(0);}100%{transform:translateX(calc(100vw + 340px));}}
+    .bird{position:absolute;width:42px;height:24px;animation:flyAcross 24s linear infinite;}
+    .bird-1{top:16%;animation-duration:22s;animation-delay:0s;}
+    .bird-2{top:26%;animation-duration:30s;animation-delay:5s;width:34px;}
+    .bird-3{top:12%;animation-duration:36s;animation-delay:10s;width:28px;}
+    .bird-4{top:34%;animation-duration:28s;animation-delay:16s;width:38px;}
+    .bird .wing{transform-box:view-box;transform-origin:22px 12px;}
+    .bird .wing-l{animation:flapL .5s ease-in-out infinite alternate;}
+    .bird .wing-r{animation:flapR .5s ease-in-out infinite alternate;}
+    @keyframes flapL{0%{transform:rotate(0deg);}100%{transform:rotate(-28deg);}}
+    @keyframes flapR{0%{transform:rotate(0deg);}100%{transform:rotate(28deg);}}
+    @keyframes flyAcross{
+      0%{transform:translateX(-12vw) translateY(0);}
+      25%{transform:translateX(20vw) translateY(-14px);}
+      50%{transform:translateX(48vw) translateY(8px);}
+      75%{transform:translateX(76vw) translateY(-10px);}
+      100%{transform:translateX(112vw) translateY(0);}
+    }
+    .sea-layer{position:absolute;left:0;right:0;top:64%;bottom:0;background:linear-gradient(180deg,#5cc6f2 0%,#2f9fe0 34%,#1574b8 72%,#0f5f9c 100%);}
+    .sea-top-wave{position:absolute;top:-18px;left:0;width:100%;height:36px;display:block;}
+    .sea-shimmer{position:absolute;inset:0;background-image:repeating-linear-gradient(180deg,rgba(255,255,255,.18) 0 2px,transparent 2px 18px);animation:shimmer 3.4s ease-in-out infinite alternate;opacity:.7;}
+    @keyframes shimmer{0%{transform:translateY(0);opacity:.45;}100%{transform:translateY(6px);opacity:.8;}}
+    .sand-layer{position:absolute;left:0;right:0;bottom:0;height:17%;background:linear-gradient(180deg,#ffe8b3 0%,#f7cf87 60%,#eab96a 100%);}
+    .sand-top-wave{position:absolute;top:-16px;left:0;width:100%;height:32px;display:block;}
+    .palm{position:absolute;bottom:-6px;height:42vh;max-height:320px;min-height:180px;filter:drop-shadow(0 8px 0 rgba(60,90,40,.15));transform-origin:bottom center;animation:palmSway 6s ease-in-out infinite;}
+    .palm-left{left:-28px;}
+    .palm-right{right:-30px;transform:scaleX(-1);animation-name:palmSwayR;animation-delay:1.5s;}
+    @keyframes palmSway{0%,100%{transform:rotate(-2deg);}50%{transform:rotate(2.5deg);}}
+    @keyframes palmSwayR{0%,100%{transform:scaleX(-1) rotate(-2deg);}50%{transform:scaleX(-1) rotate(2.5deg);}}
+    .beach-umbrella{position:absolute;bottom:4%;right:8%;width:96px;height:110px;opacity:.96;}
+    .beach-ball{position:absolute;bottom:3%;left:9%;width:46px;height:46px;animation:ballRoll 5s ease-in-out infinite alternate;}
+    @keyframes ballRoll{0%{transform:translateX(0) rotate(0deg);}100%{transform:translateX(14px) rotate(120deg);}}
+
+    /* === TOMBOL KONTROL ATAS === */
+    .top-controls{position:fixed;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;z-index:40;pointer-events:none;}
+    .icon-pill{pointer-events:auto;display:inline-flex;align-items:center;gap:6px;background:var(--card-bg);color:var(--text-main);border:2.5px solid var(--border-color);border-radius:999px;padding:7px 14px;font-family:'Fredoka',sans-serif;font-size:.88rem;font-weight:600;box-shadow:3px 3px 0 var(--shadow-color);cursor:pointer;touch-action:manipulation;transition:transform .12s ease,box-shadow .12s ease,background-color .2s ease;}
+    .icon-pill:hover{background:var(--titlebar-accent);}
+    .icon-pill:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shadow-color);}
+    .icon-pill.icon-only{padding:0;width:38px;height:38px;justify-content:center;}
+
+    /* === WIDGET MUSIK === */
+    .vinyl-widget{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));right:14px;z-index:45;display:flex;align-items:center;gap:8px;background:var(--card-bg);border:2.5px solid var(--border-color);border-radius:999px;padding:5px 10px 5px 6px;box-shadow:3px 3px 0 var(--shadow-color);max-width:calc(100vw - 28px);}
+    .vinyl-disc{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at center,var(--accent-main) 0 28%,#2e2622 29% 35%,#463a35 36% 62%,#2b231f 63% 100%);border:2px solid var(--border-color);flex-shrink:0;position:relative;cursor:pointer;touch-action:manipulation;}
+    .vinyl-disc::after{content:"";position:absolute;inset:13px;border-radius:50%;background:#fffdf5;border:1px solid var(--border-color);}
+    .vinyl-disc.playing{animation:spinSlow 3.4s linear infinite;}
+    .vinyl-info{display:flex;flex-direction:column;min-width:0;max-width:120px;}
+    .vinyl-title{font-family:'Fredoka',sans-serif;font-size:.78rem;font-weight:600;color:var(--text-main);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+    .vinyl-status{font-size:.68rem;color:var(--text-soft);font-weight:700;}
+    .vinyl-btn{width:28px;height:28px;border-radius:50%;border:2px solid var(--border-color);background:var(--titlebar-bg);color:var(--text-main);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-size:.8rem;flex-shrink:0;touch-action:manipulation;}
+    .vinyl-btn:hover{background:var(--accent-btn-hover);}
+    .vinyl-vol{width:48px;accent-color:var(--accent-main);cursor:pointer;}
+
+    /* === STAGE & AMPLOP === */
+    .stage{position:relative;z-index:10;width:100%;max-width:460px;margin:auto 0;display:flex;align-items:center;justify-content:center;}
+    .envelope-screen{width:100%;text-align:center;animation:popIn .55s cubic-bezier(.34,1.56,.64,1);}
+    .envelope-card{background:var(--card-bg);border:3px solid var(--border-color);border-radius:22px;padding:24px 18px 22px;box-shadow:6px 6px 0 var(--shadow-color);}
+    .envelope-badge{display:inline-flex;align-items:center;gap:6px;font-family:'VT323',monospace;font-size:1.15rem;background:var(--titlebar-bg);border:2px solid var(--border-color);border-radius:999px;padding:2px 12px;margin-bottom:12px;}
+    .envelope-btn{background:transparent;border:none;cursor:pointer;display:inline-block;margin:0 auto 10px;touch-action:manipulation;transition:transform .2s ease;}
+    .envelope-btn:hover{transform:scale(1.04) rotate(-1deg);}
+    .envelope-svg{width:220px;max-width:100%;height:auto;display:block;filter:drop-shadow(0 6px 0 rgba(92,64,51,.14));}
+    .env-flap-group{transform-origin:120px 62px;transition:transform .55s cubic-bezier(.4,0,.2,1);}
+    .envelope-btn.opening .env-flap-group{transform:scaleY(-1);}
+    .heart-seal{transform-origin:120px 104px;animation:pulseHeart 1.5s ease-in-out infinite;}
+    @keyframes pulseHeart{0%,100%{transform:scale(1);}50%{transform:scale(1.13);}}
+    .env-title{font-family:'Fredoka',sans-serif;font-size:1.55rem;font-weight:700;margin-bottom:6px;line-height:1.25;}
+    .env-subtitle{font-size:.95rem;font-weight:700;color:var(--text-soft);margin-bottom:16px;}
+
+    /* === TOMBOL RETRO === */
+    .retro-btn{font-family:'Fredoka',sans-serif;font-size:.98rem;font-weight:700;color:var(--text-main);background:var(--accent-btn);border:2.5px solid var(--border-color);border-radius:14px;padding:10px 22px;box-shadow:0 4px 0 var(--border-color);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;user-select:none;touch-action:manipulation;transition:transform .1s ease,box-shadow .1s ease,background-color .2s ease;}
+    .retro-btn:hover{background:var(--accent-btn-hover);}
+    .retro-btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--border-color);}
+    .retro-btn.btn-pink{background:var(--accent-main);color:#fff;}
+    .retro-btn.btn-pink:hover{background:var(--accent-main-dark);}
+    .retro-btn.btn-secondary{background:var(--card-bg);font-size:.9rem;padding:9px 15px;}
+    .retro-btn.btn-secondary:hover{background:var(--titlebar-accent);}
+    .retro-btn.btn-sm{font-size:.82rem;padding:6px 12px;border-radius:10px;box-shadow:0 2px 0 var(--border-color);}
+    .retro-btn:disabled{opacity:.5;cursor:not-allowed;}
+
+    /* === POPUP & SLIDE === */
+    .popup-window{width:100%;background:var(--card-bg);border:3px solid var(--border-color);border-radius:18px;overflow:hidden;box-shadow:6px 6px 0 var(--shadow-color);animation:popIn .4s cubic-bezier(.34,1.56,.64,1);}
+    @keyframes popIn{0%{opacity:0;transform:scale(.88) translateY(16px);}100%{opacity:1;transform:scale(1) translateY(0);}}
+    .title-bar{background:var(--titlebar-bg);border-bottom:3px solid var(--border-color);padding:8px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;}
+    .title-bar-left{display:flex;align-items:center;gap:7px;min-width:0;}
+    .title-file{font-family:'VT323',monospace;font-size:1.22rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+    .window-dots{display:flex;gap:6px;flex-shrink:0;}
+    .dot{width:12px;height:12px;border-radius:50%;border:2px solid var(--border-color);}
+    .dot-min{background:#fff2a6;}
+    .dot-max{background:#b8f2c6;}
+    .dot-cls{background:#ff9eb1;}
+    .progress-wrap{padding:10px 18px 0;display:flex;align-items:center;gap:10px;}
+    .progress-track{flex:1;height:8px;background:var(--bg-base);border:2px solid var(--border-color);border-radius:999px;overflow:hidden;}
+    .progress-fill{height:100%;width:14%;background:var(--accent-main);border-radius:999px;transition:width .35s ease;}
+    .progress-text{font-family:'Fredoka',sans-serif;font-size:.8rem;font-weight:600;color:var(--text-soft);}
+    .window-body{padding:14px 18px 20px;text-align:center;}
+    .sticker-stage{width:162px;height:152px;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;background:var(--bg-base);border:2.5px dashed var(--shadow-color);border-radius:20px;position:relative;overflow:hidden;}
+    .sticker-stage.has-photo{width:192px;height:196px;border:none;background:transparent;overflow:visible;}
+    .sticker-bob{width:138px;height:138px;animation:stickerBob 2.4s ease-in-out infinite;}
+    @keyframes stickerBob{0%,100%{transform:translateY(0) rotate(-1.5deg);}50%{transform:translateY(-5px) rotate(1.5deg);}}
+    .polaroid{position:relative;background:#fff;border:2.5px solid var(--border-color);border-radius:6px;padding:8px 8px 24px;box-shadow:4px 5px 0 rgba(92,64,51,.16);cursor:pointer;transition:transform .2s ease;display:inline-flex;flex-direction:column;align-items:center;max-width:100%;}
+    .polaroid:hover{transform:scale(1.03) rotate(0deg) !important;}
+    .polaroid::before{content:"";position:absolute;top:-9px;left:50%;transform:translateX(-50%) rotate(-3deg);width:58px;height:16px;background:var(--tape-color);border:1.5px solid rgba(92,64,51,.22);border-radius:2px;z-index:2;}
+    .polaroid img{width:164px;height:140px;object-fit:cover;border-radius:3px;border:1.5px solid #e6ddd2;display:block;background:var(--bg-base);}
+    .polaroid-caption{font-family:'Fredoka',sans-serif;font-size:.78rem;color:var(--text-main);margin-top:6px;max-width:160px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+    .polaroid.small{padding:6px 6px 18px;}
+    .polaroid.small img{width:112px;height:92px;}
+    .polaroid.small .polaroid-caption{font-size:.7rem;max-width:112px;margin-top:4px;}
+    .cake-photo{display:flex;justify-content:center;margin-bottom:8px;}
+
+    /* Galeri */
+    .gallery-grid{display:flex;flex-direction:column;align-items:center;gap:10px;margin:6px 0 14px;}
+    .gallery-viewer{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;}
+    .gallery-viewer .polaroid img{width:210px;height:175px;}
+    .gallery-viewer .polaroid-caption{max-width:205px;white-space:normal;font-size:.84rem;}
+    .gallery-thumbs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:2px;}
+    .gallery-thumb-btn{width:38px;height:38px;padding:2px;border-radius:6px;border:2px solid var(--border-color);background:#fff;cursor:pointer;overflow:hidden;opacity:.65;touch-action:manipulation;}
+    .gallery-thumb-btn.active{opacity:1;box-shadow:2px 2px 0 var(--border-color);transform:translateY(-1px);}
+    .gallery-thumb-btn img{width:100%;height:100%;object-fit:cover;display:block;border-radius:3px;}
+
+    /* Kue */
+    .cake-wrap{width:200px;height:166px;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;background:var(--bg-base);border:2.5px dashed var(--shadow-color);border-radius:20px;}
+    .candle-hit{cursor:pointer;touch-action:manipulation;}
+    .candle-out{cursor:default;}
+    .candle-flame{transform-box:fill-box;transform-origin:center bottom;animation:flicker .52s ease-in-out infinite alternate;}
+    @keyframes flicker{0%{transform:scale(1) rotate(-3deg);}100%{transform:scale(1.12,.92) rotate(3deg);}}
+    .smoke-puff{opacity:0;animation:smokeRise 1.5s ease-out forwards;}
+    @keyframes smokeRise{0%{opacity:.85;transform:translateY(0) scale(.7);}100%{opacity:0;transform:translateY(-26px) scale(1.6);}}
+
+    .slide-title{font-family:'Fredoka',sans-serif;font-size:1.42rem;font-weight:700;margin-bottom:8px;line-height:1.25;}
+    .message-box{background:var(--bg-base);border:2px solid var(--border-color);border-radius:14px;padding:12px 14px;min-height:76px;display:flex;align-items:center;justify-content:center;margin-bottom:14px;cursor:pointer;}
+    .slide-message{font-size:.96rem;font-weight:700;line-height:1.5;white-space:pre-line;}
+    .cursor-blink{display:inline-block;width:2px;height:1em;background:var(--border-color);margin-left:2px;vertical-align:-2px;animation:blink .8s steps(2) infinite;}
+    @keyframes blink{0%,100%{opacity:1;}50%{opacity:0;}}
+    .avatar-end{width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid var(--border-color);box-shadow:0 3px 0 var(--shadow-color);margin-bottom:6px;}
+    .btn-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;}
+
+    /* Lightbox & Modal */
+    .modal-backdrop{position:fixed;inset:0;background:rgba(74,53,37,.5);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:14px;z-index:80;}
+    .lightbox-card{background:#fff;border:3px solid var(--border-color);border-radius:14px;padding:10px 10px 16px;max-width:92vw;max-height:88dvh;display:flex;flex-direction:column;align-items:center;gap:8px;box-shadow:6px 6px 0 var(--border-color);position:relative;animation:popIn .25s ease;}
+    .lightbox-card img{max-width:82vw;max-height:68dvh;object-fit:contain;border-radius:6px;border:1.5px solid #e6ddd2;}
+    .lightbox-caption{font-family:'Fredoka',sans-serif;font-size:.95rem;color:var(--text-main);text-align:center;}
+    .modal-window{width:100%;max-width:500px;max-height:90dvh;background:var(--card-bg);border:3px solid var(--border-color);border-radius:18px;box-shadow:6px 6px 0 var(--border-color);display:flex;flex-direction:column;overflow:hidden;animation:popIn .28s ease;}
+    .tab-bar{display:grid;grid-template-columns:repeat(4,1fr);background:var(--bg-base);border-bottom:2.5px solid var(--border-color);}
+    .tab-btn{font-family:'Fredoka',sans-serif;font-size:.8rem;font-weight:600;padding:10px 4px;border:none;border-right:1.5px solid var(--border-color);background:transparent;color:var(--text-soft);cursor:pointer;touch-action:manipulation;}
+    .tab-btn:last-child{border-right:none;}
+    .tab-btn.active{background:var(--card-bg);color:var(--text-main);font-weight:700;}
+    .modal-body{padding:14px;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:12px;text-align:left;}
+    .tab-panel{display:flex;flex-direction:column;gap:12px;}
+    .field-group{display:flex;flex-direction:column;gap:5px;}
+    .field-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+    .field-label{font-family:'Fredoka',sans-serif;font-size:.86rem;font-weight:600;}
+    .field-hint{font-size:.78rem;color:var(--text-soft);line-height:1.4;}
+    .field-input,.field-textarea,.field-select{width:100%;font-family:'Nunito',sans-serif;font-size:.9rem;font-weight:700;color:var(--text-main);background:#fff;border:2px solid var(--border-color);border-radius:10px;padding:7px 10px;outline:none;}
+    .field-textarea{min-height:56px;resize:vertical;}
+    .theme-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;}
+    .theme-chip{display:flex;align-items:center;gap:7px;padding:7px 9px;border-radius:10px;border:2px solid var(--border-color);background:#fff;font-family:'Fredoka',sans-serif;font-size:.82rem;cursor:pointer;touch-action:manipulation;}
+    .theme-chip.active{background:var(--titlebar-accent);box-shadow:2px 2px 0 var(--border-color);}
+    .theme-swatch{width:16px;height:16px;border-radius:50%;border:2px solid var(--border-color);flex-shrink:0;}
+    .info-box{background:var(--bg-base);border:2px solid var(--border-color);border-radius:12px;padding:10px 12px;font-size:.82rem;line-height:1.5;}
+    .slide-edit-item,.photo-edit-item{background:var(--bg-base);border:2px solid var(--border-color);border-radius:12px;padding:9px;display:flex;flex-direction:column;gap:6px;}
+
+    .slide-photo-slot{display:flex;align-items:center;gap:8px;background:var(--card-bg);border:2px dashed var(--shadow-color);border-radius:10px;padding:6px;}
+    .slide-photo-preview{width:64px;height:64px;object-fit:cover;border-radius:6px;border:2px solid var(--border-color);background:var(--bg-base);flex-shrink:0;}
+    .slide-photo-empty{width:64px;height:64px;border-radius:6px;border:2px dashed var(--shadow-color);display:flex;align-items:center;justify-content:center;font-size:.66rem;color:var(--text-soft);text-align:center;padding:4px;flex-shrink:0;line-height:1.2;}
+    .slide-photo-controls{display:flex;flex-direction:column;gap:5px;flex:1;min-width:0;}
+
+    .photo-edit-top{display:flex;gap:9px;align-items:center;}
+    .photo-edit-thumb{width:58px;height:58px;border-radius:8px;object-fit:cover;border:2px solid var(--border-color);background:#fff;flex-shrink:0;}
+    .photo-edit-actions{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;}
+
+    .modal-footer{border-top:2.5px solid var(--border-color);background:var(--bg-base);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;}
+    .modal-footer-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;}
+
+    .toast{position:fixed;bottom:calc(62px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%) translateY(16px);background:var(--border-color);color:#fffdf5;font-family:'Fredoka',sans-serif;font-size:.86rem;padding:8px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:120;max-width:90vw;text-align:center;}
+    .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+    /* === RESPONSIF === */
+    @media (max-width:600px){
+      body{padding:56px 10px calc(118px + env(safe-area-inset-bottom));}
+      .stage{max-width:100%;}
+      .envelope-card{padding:20px 14px 18px;border-radius:18px;}
+      .env-title{font-size:1.35rem;}
+      .env-subtitle{font-size:.88rem;margin-bottom:12px;}
+      .envelope-svg{width:190px;}
+      .popup-window{border-radius:16px;}
+      .title-bar{padding:7px 11px;}
+      .title-file{font-size:1.05rem;}
+      .window-body{padding:12px 12px 16px;}
+      .progress-wrap{padding:8px 12px 0;}
+      .slide-title{font-size:1.2rem;}
+      .message-box{padding:10px 12px;min-height:68px;margin-bottom:12px;}
+      .slide-message{font-size:.9rem;}
+      .sticker-stage{width:140px;height:132px;}
+      .sticker-bob{width:118px;height:118px;}
+      .sticker-stage.has-photo{width:168px;height:170px;}
+      .polaroid{padding:6px 6px 20px;}
+      .polaroid img{width:138px;height:118px;}
+      .polaroid-caption{font-size:.72rem;max-width:134px;}
+      .gallery-viewer .polaroid img{width:168px;height:142px;}
+      .gallery-viewer .polaroid-caption{max-width:165px;font-size:.76rem;}
+      .cake-wrap{width:174px;height:146px;}
+      .cake-wrap svg{width:142px;height:auto;}
+      .retro-btn{font-size:.9rem;padding:9px 16px;border-radius:12px;}
+      .retro-btn.btn-secondary{font-size:.84rem;padding:8px 12px;}
+      .retro-btn.btn-sm{font-size:.76rem;padding:6px 10px;}
+      .avatar-end{width:64px;height:64px;}
+      .beach-sun{width:92px;height:92px;top:10px;right:10px;}
+      .palm{height:34vh;min-height:150px;}
+      .beach-umbrella{width:74px;height:86px;right:5%;}
+      .beach-ball{width:36px;height:36px;left:6%;}
+      .bird{width:32px;height:18px;}
+      .gallery-thumb-btn{width:34px;height:34px;}
+      .top-controls{top:8px;left:8px;right:8px;}
+      .icon-pill{padding:6px 11px;font-size:.8rem;}
+      .icon-pill.icon-only{width:34px;height:34px;}
+      .vinyl-widget{padding:4px 8px 4px 5px;gap:6px;bottom:calc(10px + env(safe-area-inset-bottom));right:10px;}
+      .vinyl-disc{width:30px;height:30px;}
+      .vinyl-info{max-width:76px;}
+      .vinyl-title{font-size:.7rem;}
+      .vinyl-status{font-size:.62rem;}
+      .vinyl-btn{width:26px;height:26px;}
+      .vinyl-vol{display:none;}
+    }
+    @media (max-width:520px){
+      .modal-backdrop{padding:0;align-items:flex-end;}
+      .modal-window{max-width:100%;width:100%;max-height:92dvh;border-radius:18px 18px 0 0;border-bottom:none;box-shadow:0 -4px 0 var(--border-color);}
+      .modal-body{padding:12px;}
+      .tab-btn{font-size:.68rem;padding:10px 2px;}
+      .modal-footer{flex-direction:column-reverse;align-items:stretch;}
+      .modal-footer .field-hint{text-align:center;}
+      .modal-footer-actions{width:100%;}
+      .modal-footer-actions .retro-btn{flex:1;}
+    }
+    @media (max-width:440px){.field-row{grid-template-columns:1fr;}}
+    @media (max-width:360px){
+      .polaroid img{width:120px;height:104px;}
+      .gallery-viewer .polaroid img{width:146px;height:124px;}
+      .gallery-viewer .polaroid-caption{max-width:142px;}
+      .sticker-stage{width:124px;height:118px;}
+      .sticker-bob{width:104px;height:104px;}
+      .slide-title{font-size:1.08rem;}
+      .polaroid.small img{width:96px;height:80px;}
+      .polaroid.small .polaroid-caption{max-width:96px;}
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- PEMANDANGAN PANTAI -->
+  <div class="beach-scene" aria-hidden="true">
+    <div class="sky-layer"></div>
+
+    <svg class="beach-sun" viewBox="0 0 140 140" fill="none">
+      <g class="sun-rays" stroke="#ffd54f" stroke-width="6" stroke-linecap="round">
+        <line x1="70" y1="6" x2="70" y2="22" /><line x1="70" y1="118" x2="70" y2="134" />
+        <line x1="6" y1="70" x2="22" y2="70" /><line x1="118" y1="70" x2="134" y2="70" />
+        <line x1="24" y1="24" x2="36" y2="36" /><line x1="104" y1="104" x2="116" y2="116" />
+        <line x1="116" y1="24" x2="104" y2="36" /><line x1="36" y1="104" x2="24" y2="116" />
+      </g>
+      <circle cx="70" cy="70" r="38" fill="#ffe066" stroke="#f4b400" stroke-width="3" />
+      <circle cx="70" cy="70" r="30" fill="#fff3b0" />
+    </svg>
+
+    <svg class="beach-cloud cloud-a" viewBox="0 0 160 70" fill="none"><path d="M30 60H130C146 60 156 50 156 38C156 27 147 18 136 18C132 18 129 18.6 126 20C121 8 108 2 94 2C76 2 61 13 57 28C53 26 48 25 43 25C25 25 10 38 10 52C10 57 18 60 30 60Z" fill="#ffffff" stroke="#cfe8f7" stroke-width="2.5" stroke-linejoin="round"/></svg>
+    <svg class="beach-cloud cloud-b" viewBox="0 0 160 70" fill="none"><path d="M30 60H130C146 60 156 50 156 38C156 27 147 18 136 18C132 18 129 18.6 126 20C121 8 108 2 94 2C76 2 61 13 57 28C53 26 48 25 43 25C25 25 10 38 10 52C10 57 18 60 30 60Z" fill="#ffffff" stroke="#cfe8f7" stroke-width="2.5" stroke-linejoin="round"/></svg>
+    <svg class="beach-cloud cloud-c" viewBox="0 0 160 70" fill="none"><path d="M30 60H130C146 60 156 50 156 38C156 27 147 18 136 18C132 18 129 18.6 126 20C121 8 108 2 94 2C76 2 61 13 57 28C53 26 48 25 43 25C25 25 10 38 10 52C10 57 18 60 30 60Z" fill="#ffffff" stroke="#cfe8f7" stroke-width="2.5" stroke-linejoin="round"/></svg>
+    <svg class="beach-cloud cloud-d" viewBox="0 0 160 70" fill="none"><path d="M30 60H130C146 60 156 50 156 38C156 27 147 18 136 18C132 18 129 18.6 126 20C121 8 108 2 94 2C76 2 61 13 57 28C53 26 48 25 43 25C25 25 10 38 10 52C10 57 18 60 30 60Z" fill="#ffffff" stroke="#cfe8f7" stroke-width="2.5" stroke-linejoin="round"/></svg>
+
+    <svg class="bird bird-1" viewBox="0 0 44 24" fill="none"><g class="wing wing-l"><path d="M22 12 Q12 1 2 12" stroke="#3f3f46" stroke-width="2.6" stroke-linecap="round"/></g><g class="wing wing-r"><path d="M22 12 Q32 1 42 12" stroke="#3f3f46" stroke-width="2.6" stroke-linecap="round"/></g></svg>
+    <svg class="bird bird-2" viewBox="0 0 44 24" fill="none"><g class="wing wing-l"><path d="M22 12 Q12 1 2 12" stroke="#3f3f46" stroke-width="2.6" stroke-linecap="round"/></g><g class="wing wing-r"><path d="M22 12 Q32 1 42 12" stroke="#3f3f46" stroke-width="2.6" stroke-linecap="round"/></g></svg>
+    <svg class="bird bird-3" viewBox="0 0 44 24" fill="none"><g class="wing wing-l"><path d="M22 12 Q12 1 2 12" stroke="#3f3f46" stroke-width="2.6" stroke-linecap="round"/></g><g class="wing wing-r"><path d="M22 12 Q32 1 42 12" stroke="#3f3f46" stroke-width="2.6" stroke-linecap="round"/></g></svg>
+    <svg class="bird bird-4" viewBox="0 0 44 24" fill="none"><g class="wing wing-l"><path d="M22 12 Q12 1 2 12" stroke="#3f3f46" stroke-width="2.6" stroke-linecap="round"/></g><g class="wing wing-r"><path d="M22 12 Q32 1 42 12" stroke="#3f3f46" stroke-width="2.6" stroke-linecap="round"/></g></svg>
+
+    <div class="sea-layer">
+      <svg class="sea-top-wave" viewBox="0 0 1440 40" preserveAspectRatio="none"><path d="M0 20 Q90 0 180 20 T360 20 T540 20 T720 20 T900 20 T1080 20 T1260 20 T1440 20 V40 H0Z" fill="#7fd3f7" opacity="0.85"/></svg>
+      <div class="sea-shimmer"></div>
+    </div>
+
+    <div class="sand-layer">
+      <svg class="sand-top-wave" viewBox="0 0 1440 40" preserveAspectRatio="none"><path d="M0 20 Q120 4 240 20 T480 20 T720 20 T960 20 T1200 20 T1440 20 V40 H0Z" fill="#ffe8b3"/></svg>
+    </div>
+
+    <svg class="palm palm-left" viewBox="0 0 220 300" fill="none">
+      <path d="M110 300 Q96 210 112 120" stroke="#8d5a3b" stroke-width="16" stroke-linecap="round"/>
+      <g fill="#2e9e5b" stroke="#1f7a44" stroke-width="3" stroke-linejoin="round">
+        <path d="M112 120 Q40 84 6 124 Q58 112 112 132Z"/><path d="M112 120 Q184 84 214 124 Q162 112 112 132Z"/>
+        <path d="M112 120 Q52 40 18 30 Q72 66 112 110Z"/><path d="M112 120 Q172 40 202 30 Q148 66 112 110Z"/>
+        <path d="M112 120 Q88 20 112 6 Q136 20 112 120Z"/>
+      </g>
+      <circle cx="96" cy="116" r="11" fill="#6b4226"/><circle cx="128" cy="119" r="10" fill="#6b4226"/>
+    </svg>
+    <svg class="palm palm-right" viewBox="0 0 220 300" fill="none">
+      <path d="M110 300 Q96 210 112 120" stroke="#8d5a3b" stroke-width="16" stroke-linecap="round"/>
+      <g fill="#2e9e5b" stroke="#1f7a44" stroke-width="3" stroke-linejoin="round">
+        <path d="M112 120 Q40 84 6 124 Q58 112 112 132Z"/><path d="M112 120 Q184 84 214 124 Q162 112 112 132Z"/>
+        <path d="M112 120 Q52 40 18 30 Q72 66 112 110Z"/><path d="M112 120 Q172 40 202 30 Q148 66 112 110Z"/>
+        <path d="M112 120 Q88 20 112 6 Q136 20 112 120Z"/>
+      </g>
+      <circle cx="96" cy="116" r="11" fill="#6b4226"/><circle cx="128" cy="119" r="10" fill="#6b4226"/>
+    </svg>
+
+    <svg class="beach-umbrella" viewBox="0 0 120 140" fill="none">
+      <rect x="57" y="52" width="6" height="88" rx="3" fill="#8d5a3b" stroke="#5c4033" stroke-width="2"/>
+      <path d="M8 62 A52 52 0 0 1 112 62 Z" fill="#ff8da1" stroke="#5c4033" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M60 10 V62" stroke="#5c4033" stroke-width="2.5"/>
+      <path d="M34 62 A26 26 0 0 0 60 10 Z" fill="#ffd166" opacity="0.9"/>
+      <path d="M86 62 A26 26 0 0 1 60 10 Z" fill="#80c4f4" opacity="0.9"/>
+    </svg>
+    <svg class="beach-ball" viewBox="0 0 60 60" fill="none">
+      <circle cx="30" cy="30" r="26" fill="#ffffff"/>
+      <path d="M30 4 A26 26 0 0 1 56 30 L30 30 Z" fill="#ff8da1"/>
+      <path d="M30 56 A26 26 0 0 0 4 30 L30 30 Z" fill="#80c4f4"/>
+      <path d="M4 30 A26 26 0 0 1 30 4 L30 30 Z" fill="#ffd166"/>
+      <circle cx="30" cy="30" r="26" fill="none" stroke="#5c4033" stroke-width="3"/>
+    </svg>
+  </div>
+
+  <!-- Kontrol Atas -->
+  <div class="top-controls">
+    <button type="button" class="icon-pill" id="btn-open-edit" aria-label="Edit ucapan, foto, dan musik">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 20h9" /><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+      </svg>
+      <span>Edit</span>
+    </button>
+    <!-- Tombol galeri pojok kanan atas: tersembunyi sampai penerima pernah membuka Galeri Kenangan -->
+    <button type="button" class="icon-pill icon-only hidden" id="btn-top-gallery" aria-label="Buka Galeri Foto" title="Galeri Foto">📷</button>
+  </div>
+
+  <!-- Widget Musik -->
+  <div class="vinyl-widget" id="vinyl-widget">
+    <div class="vinyl-disc" id="vinyl-disc" title="Putar / Jeda Musik"></div>
+    <div class="vinyl-info">
+      <span class="vinyl-title" id="vinyl-title">Happy Birthday</span>
+      <span class="vinyl-status" id="vinyl-status">Siap diputar</span>
+    </div>
+    <button type="button" class="vinyl-btn" id="btn-vinyl-play" aria-label="Putar atau jeda musik">▶</button>
+    <button type="button" class="vinyl-btn" id="btn-vinyl-mute" aria-label="Bisukan atau bunyikan musik">🔊</button>
+    <input type="range" class="vinyl-vol" id="vinyl-vol" min="0" max="100" value="75" aria-label="Volume musik" />
+  </div>
+
+  <!-- Kontainer Utama -->
+  <main class="stage">
+    <section id="envelope-screen" class="envelope-screen">
+      <div class="envelope-card">
+        <div class="envelope-badge">✉ Pesan Spesial</div>
+        <div>
+          <button type="button" id="btn-open-envelope" class="envelope-btn" aria-label="Buka amplop pesan ulang tahun">
+            <svg class="envelope-svg" viewBox="0 0 240 185" fill="none">
+              <rect x="26" y="60" width="188" height="110" rx="14" fill="var(--env-body)" stroke="#5c4033" stroke-width="3.5" />
+              <path d="M28 63L120 116L212 63" fill="none" stroke="#5c4033" stroke-width="3" stroke-linejoin="round" />
+              <path d="M29 167L92 110" stroke="#5c4033" stroke-width="2.5" opacity="0.45" />
+              <path d="M211 167L148 110" stroke="#5c4033" stroke-width="2.5" opacity="0.45" />
+              <g class="env-flap-group">
+                <path d="M28 64L120 118L212 64Z" fill="var(--env-flap)" stroke="#5c4033" stroke-width="3.5" stroke-linejoin="round" />
+              </g>
+              <g class="heart-seal">
+                <circle cx="120" cy="104" r="22" fill="#fffdf5" stroke="#5c4033" stroke-width="3" />
+                <path d="M120 116C120 116 106 107 106 97.5C106 92.8 109.8 89 114.5 89C117.2 89 119 90.4 120 92.2C121 90.4 122.8 89 125.5 89C130.2 89 134 92.8 134 97.5C134 107 120 116 120 116Z" fill="var(--accent-main)" stroke="#5c4033" stroke-width="2.5" stroke-linejoin="round" />
+              </g>
+            </svg>
+          </button>
+        </div>
+        <h1 class="env-title" id="env-title-el">Ada pesan buat kamu</h1>
+        <p class="env-subtitle" id="env-subtitle-el">Tekan untuk membuka ✨</p>
+        <button type="button" id="btn-start-cta" class="retro-btn btn-pink">Tekan untuk membuka</button>
+      </div>
+    </section>
+
+    <section id="popup-screen" class="popup-window hidden" aria-live="polite">
+      <div class="title-bar">
+        <div class="title-bar-left">
+          <span aria-hidden="true">💛</span>
+          <span id="popup-filename" class="title-file">Pesan Spesial</span>
+        </div>
+        <div class="window-dots" aria-hidden="true">
+          <span class="dot dot-min"></span><span class="dot dot-max"></span><span class="dot dot-cls"></span>
+        </div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+        <span id="progress-text" class="progress-text">1 / 7</span>
+      </div>
+      <div class="window-body">
+        <div id="slide-visual"></div>
+        <h2 id="slide-title" class="slide-title">Hai!</h2>
+        <div id="message-box" class="message-box" title="Ketuk untuk tampilkan teks langsung">
+          <p id="slide-message" class="slide-message"></p>
+        </div>
+        <div id="slide-actions" class="btn-row"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="lightbox-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="lightbox-card">
+      <img id="lightbox-img" src="" alt="Foto Kenangan" />
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+      <button type="button" id="btn-close-lightbox" class="retro-btn btn-sm">Tutup ✕</button>
+    </div>
+  </div>
+
+  <!-- MODAL EDIT -->
+  <div id="edit-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-window">
+      <div class="title-bar">
+        <div class="title-bar-left">
+          <span aria-hidden="true">⚙️</span>
+          <span id="modal-title" class="title-file">Edit Kartu</span>
+        </div>
+        <button type="button" id="btn-close-modal" class="icon-pill icon-only" style="width:28px;height:28px;" aria-label="Tutup editor">✕</button>
+      </div>
+
+      <div class="tab-bar" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="ucapan">Ucapan</button>
+        <button type="button" class="tab-btn" data-tab="foto">Foto</button>
+        <button type="button" class="tab-btn" data-tab="musik">Musik</button>
+        <button type="button" class="tab-btn" data-tab="github">Simpan</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="tab-panel" id="panel-ucapan">
+          <div class="field-row">
+            <div class="field-group">
+              <label class="field-label" for="input-receiver">Nama Penerima</label>
+              <input id="input-receiver" class="field-input" type="text" maxlength="40" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="input-sender">Nama Pengirim</label>
+              <input id="input-sender" class="field-input" type="text" maxlength="40" />
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field-group">
+              <label class="field-label" for="input-age">Umur / Tahun (Opsional)</label>
+              <input id="input-age" class="field-input" type="text" maxlength="20" placeholder="Misal: 18 th" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="input-env-title">Judul Amplop</label>
+              <input id="input-env-title" class="field-input" type="text" maxlength="48" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">Tema Warna Pastel</span>
+            <div class="theme-grid">
+              <button type="button" class="theme-chip" data-set-theme="kuning"><span class="theme-swatch" style="background:#ffd875"></span>Kuning Pastel</button>
+              <button type="button" class="theme-chip" data-set-theme="pink"><span class="theme-swatch" style="background:#ffb3c6"></span>Pink Strawberry</button>
+              <button type="button" class="theme-chip" data-set-theme="biru"><span class="theme-swatch" style="background:#9ad0f5"></span>Biru Langit</button>
+              <button type="button" class="theme-chip" data-set-theme="lavender"><span class="theme-swatch" style="background:#cfb4ff"></span>Lavender</button>
+              <button type="button" class="theme-chip" data-set-theme="mint"><span class="theme-swatch" style="background:#95e6c0"></span>Matcha Mint</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">Teks & Foto Tiap Slide</span>
+            <div class="field-hint">Pilih foto berbeda untuk tiap slide lewat tombol 📷 Pilih Foto di bawah masing-masing slide.</div>
+            <div id="slides-editor-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+          </div>
+        </div>
+
+        <div class="tab-panel hidden" id="panel-foto">
+          <div class="info-box">
+            📸 <strong>Tambah Foto:</strong> Upload dari HP/PC. Foto otomatis dikompres & disimpan di browser, lalu saat <strong>Download index.html</strong> semua foto ter-embed ke file HTML.<br>
+            💡 Untuk foto khusus per slide, gunakan tab <strong>Ucapan → 📷 Pilih Foto</strong> di tiap slide.
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="input-photo-file">Upload Foto Tambahan (masuk galeri)</label>
+            <input id="input-photo-file" class="field-input" type="file" accept="image/*" multiple />
+          </div>
+          <div class="field-row">
+            <div class="field-group">
+              <label class="field-label" for="input-photo-url">Atau Tambah URL / File GitHub</label>
+              <input id="input-photo-url" class="field-input" type="text" placeholder="foto1.jpg atau https://..." />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="input-photo-cap">Caption Singkat</label>
+              <input id="input-photo-cap" class="field-input" type="text" placeholder="Kenangan seru" />
+            </div>
+          </div>
+          <button type="button" id="btn-add-photo-url" class="retro-btn btn-sm" style="align-self:flex-start;">+ Tambah Foto dari URL</button>
+          <div class="field-group">
+            <span class="field-label">Daftar Foto (<span id="photo-count">0</span>)</span>
+            <div id="photo-editor-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+          </div>
+        </div>
+
+        <div class="tab-panel hidden" id="panel-musik">
+          <div class="field-group">
+            <label class="field-label" for="input-music-mode">Pilih Sumber Musik</label>
+            <select id="input-music-mode" class="field-select">
+              <option value="builtin">Musik Bawaan (Happy Birthday)</option>
+              <option value="upload">Upload File Audio (.mp3/.wav/.m4a)</option>
+              <option value="url">URL / Nama File Repo GitHub</option>
+            </select>
+          </div>
+          <div class="field-group" id="music-builtin-box">
+            <label class="field-label" for="input-music-style">Nuansa Musik Bawaan</label>
+            <select id="input-music-style" class="field-select">
+              <option value="musicbox">Kotak Musik (Lembut)</option>
+              <option value="pop">Ceria (Pop Retro)</option>
+            </select>
+          </div>
+          <div class="field-group hidden" id="music-upload-box">
+            <label class="field-label" for="input-music-file">Upload File Audio dari HP / Laptop</label>
+            <input id="input-music-file" class="field-input" type="file" accept="audio/*" />
+            <div id="music-upload-info" class="field-hint">Belum ada file audio yang diunggah.</div>
+            <button type="button" id="btn-remove-music-file" class="retro-btn btn-sm btn-secondary hidden" style="align-self:flex-start;">Hapus File Audio</button>
+            <span class="field-hint">File audio otomatis di-embed ke <code>index.html</code> saat download — tidak perlu upload ke GitHub.</span>
+          </div>
+          <div class="field-group hidden" id="music-url-box">
+            <label class="field-label" for="input-music-url">URL atau Nama File Repo GitHub</label>
+            <input id="input-music-url" class="field-input" type="text" placeholder="musik.mp3 atau https://.../lagu.mp3" />
+            <span class="field-hint">Unggah file lagu (mis. <code>musik.mp3</code>) ke folder yang sama dengan <code>index.html</code>.</span>
+          </div>
+          <div class="field-row">
+            <div class="field-group">
+              <label class="field-label" for="input-music-title">Judul Lagu</label>
+              <input id="input-music-title" class="field-input" type="text" maxlength="50" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="input-music-vol">Volume Default (%)</label>
+              <input id="input-music-vol" class="field-input" type="number" min="0" max="100" />
+            </div>
+          </div>
+          <div style="display:flex;gap:16px;flex-wrap:wrap;font-size:0.86rem;font-weight:700;">
+            <label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" id="input-music-loop" checked /> Putar Ulang (Loop)</label>
+            <label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" id="input-music-autoplay" checked /> Putar Otomatis</label>
+          </div>
+          <div class="btn-row" style="justify-content:flex-start;">
+            <button type="button" id="btn-test-music" class="retro-btn btn-sm">▶ Tes Putar</button>
+            <button type="button" id="btn-stop-music" class="retro-btn btn-sm btn-secondary">■ Berhenti</button>
+          </div>
+        </div>
+
+        <div class="tab-panel hidden" id="panel-github">
+          <div class="info-box">
+            <strong>💡 Semua foto & musik otomatis masuk ke file HTML.</strong><br />
+            Tidak perlu unggah foto/musik terpisah ke GitHub. Cukup atur di tab <strong>Ucapan</strong>, <strong>Foto</strong>, dan <strong>Musik</strong>, lalu tekan <strong>Download index.html</strong>. File yang diunduh sudah berisi semua foto & lagu (base64).
+          </div>
+          <div class="info-box" id="embed-size-info">Estimasi ukuran file: ~0 KB</div>
+          <div class="info-box">
+            🔒 <strong>Link untuk penerima:</strong> Tombol <em>Salin Link Ucapan</em> menambahkan <code>?view=1</code> sehingga menu Edit otomatis tersembunyi. Untuk mengedit lagi file yang sudah diunduh, tambahkan <code>?edit=1</code> di akhir alamat.
+          </div>
+          <div class="btn-row" style="flex-direction:column;align-items:stretch;">
+            <button type="button" id="btn-download-html" class="retro-btn btn-pink">⬇ Download index.html (Semua Terembed)</button>
+            <button type="button" id="btn-copy-config" class="retro-btn btn-secondary">Salin Blok CONFIG</button>
+            <button type="button" id="btn-copy-link" class="retro-btn btn-secondary">Salin Link Ucapan (?view=1)</button>
+            <button type="button" id="btn-reset-all" class="retro-btn btn-secondary">Reset ke Default</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <span class="field-hint">Perubahan otomatis tersimpan lokal</span>
+        <div class="modal-footer-actions">
+          <button type="button" id="btn-copy-link-footer" class="retro-btn btn-secondary">🔗 Salin Link</button>
+          <button type="button" id="btn-save-close" class="retro-btn">Simpan & Terapkan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- KONFIGURASI UTAMA -->
+  <script id="app-config">
+    window.DEFAULT_BIRTHDAY_CONFIG = {
+      theme: "kuning",
+      receiver: "Kamu",
+      sender: "Aku",
+      age: "",
+      envelopeTitle: "Ada pesan buat kamu",
+      envelopeSubtitle: "Tekan untuk membuka ✨",
+      showEditButton: true,
+      music: {
+        mode: "builtin",
+        style: "musicbox",
+        title: "Happy Birthday",
+        url: "",
+        volume: 75,
+        loop: true,
+        autoplay: true
+      },
+      photos: [],
+      slides: [
+        { title: "Hai, [Nama]!", msg: "Lagi santai nggak? Aku punya pesan kecil spesial buat hari kamu...", sticker: "bearWave", btnText: "OK" },
+        { title: "Selamat Ulang Tahun! 🎉", msg: "Happy Birthday [Nama]! [Umur] Semoga hari ini jadi hari yang paling seru dan penuh tawa.", sticker: "pandaCake", btnText: "Lanjut" },
+        { title: "Doa & Harapan", msg: "Semoga panjang umur, sehat selalu, rezeki lancar, dan semua impian kamu tercapai satu per satu.", sticker: "bearGift", btnText: "Lanjut" },
+        { title: "Makasih Ya!", msg: "Terima kasih sudah jadi orang yang baik, seru, dan selalu bikin suasana jadi lebih ceria!", sticker: "duoCheer", btnText: "Tiup Lilin 🕯️", confetti: true },
+        { title: "Make a Wish! 🕯️", msg: "Ketuk lilin satu per satu untuk meniupnya ya! 🕯️", type: "cake", btnText: "Lanjut" },
+        { title: "Galeri Kenangan 📸", msg: "Geser atau ketuk foto Polaroid di atas untuk memperbesar kenangan!", type: "gallery", btnText: "Lanjut" },
+        { title: "Happy Birthday, [Nama]!", msg: "Sekali lagi selamat ulang tahun! Semoga tahun ini penuh cerita indah.\n\nDari: [Pengirim]", type: "final", sticker: "bearParty", btnText: "Ulangi dari Awal" }
+      ]
+    };
+  </script>
+
+  <script>
+    /* ============================================================
+       A. INDEXEDDB HELPER
+       ============================================================ */
+    const DB_NAME = "birthdayCardDB";
+    const DB_STORE = "media";
+    let dbPromise = null;
+    function openMediaDB() {
+      if (dbPromise) return dbPromise;
+      dbPromise = new Promise((resolve) => {
+        if (!window.indexedDB) return resolve(null);
+        try {
+          const req = indexedDB.open(DB_NAME, 1);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains(DB_STORE)) db.createObjectStore(DB_STORE);
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => resolve(null);
+        } catch { resolve(null); }
+      });
+      return dbPromise;
+    }
+    async function dbPut(key, value) {
+      const db = await openMediaDB();
+      if (!db) return false;
+      return new Promise((resolve) => {
+        try {
+          const tx = db.transaction(DB_STORE, "readwrite");
+          tx.objectStore(DB_STORE).put(value, key);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        } catch { resolve(false); }
+      });
+    }
+    async function dbGet(key) {
+      const db = await openMediaDB();
+      if (!db) return null;
+      return new Promise((resolve) => {
+        try {
+          const tx = db.transaction(DB_STORE, "readonly");
+          const req = tx.objectStore(DB_STORE).get(key);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => resolve(null);
+        } catch { resolve(null); }
+      });
+    }
+    async function dbDelete(key) {
+      const db = await openMediaDB();
+      if (!db) return false;
+      return new Promise((resolve) => {
+        try {
+          const tx = db.transaction(DB_STORE, "readwrite");
+          tx.objectStore(DB_STORE).delete(key);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        } catch { resolve(false); }
+      });
+    }
+    function blobToDataURL(blob) {
+      return new Promise((resolve, reject) => {
+        const r = new FileReader();
+        r.onload = () => resolve(r.result);
+        r.onerror = reject;
+        r.readAsDataURL(blob);
+      });
+    }
+
+    /* ============================================================
+       B. STIKER SVG
+       ============================================================ */
+    function getStickerSVG(name) {
+      const map = {
+        bearWave: `<svg class="sticker-bob" viewBox="0 0 140 140" fill="none"><circle cx="42" cy="40" r="16" fill="#C98A5B" stroke="#5C4033" stroke-width="3"/><circle cx="98" cy="40" r="16" fill="#C98A5B" stroke="#5C4033" stroke-width="3"/><ellipse cx="70" cy="108" rx="34" ry="26" fill="#C98A5B" stroke="#5C4033" stroke-width="3"/><ellipse cx="70" cy="68" rx="40" ry="34" fill="#C98A5B" stroke="#5C4033" stroke-width="3"/><ellipse cx="70" cy="77" rx="16" ry="12" fill="#F2CFA0"/><circle cx="54" cy="63" r="4" fill="#5C4033"/><circle cx="86" cy="63" r="4" fill="#5C4033"/><ellipse cx="44" cy="72" rx="6" ry="3.5" fill="#FF9EB1" opacity="0.8"/><ellipse cx="96" cy="72" rx="6" ry="3.5" fill="#FF9EB1" opacity="0.8"/><ellipse cx="70" cy="73" rx="5" ry="3.5" fill="#5C4033"/><path d="M63 80 Q70 86 77 80" stroke="#5C4033" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg>`,
+        pandaCake: `<svg class="sticker-bob" viewBox="0 0 140 140" fill="none"><circle cx="40" cy="36" r="15" fill="#4A3B32" stroke="#5C4033" stroke-width="3"/><circle cx="100" cy="36" r="15" fill="#4A3B32" stroke="#5C4033" stroke-width="3"/><ellipse cx="70" cy="64" rx="40" ry="33" fill="#FFFFFF" stroke="#5C4033" stroke-width="3"/><ellipse cx="52" cy="60" rx="11" ry="9" fill="#4A3B32"/><ellipse cx="88" cy="60" rx="11" ry="9" fill="#4A3B32"/><circle cx="53" cy="59" r="3.2" fill="#FFFFFF"/><circle cx="87" cy="59" r="3.2" fill="#FFFFFF"/><ellipse cx="70" cy="68" rx="4.5" ry="3.2" fill="#5C4033"/><path d="M58 34 L70 8 L82 34 Z" fill="#FF8DA1" stroke="#5C4033" stroke-width="2.5"/><rect x="44" y="96" width="52" height="30" rx="8" fill="#FFE599" stroke="#5C4033" stroke-width="3"/><rect x="67" y="82" width="6" height="14" rx="2" fill="#80C4F4" stroke="#5C4033" stroke-width="2"/></svg>`,
+        bearGift: `<svg class="sticker-bob" viewBox="0 0 140 140" fill="none"><circle cx="44" cy="36" r="14" fill="#D49A6A" stroke="#5C4033" stroke-width="3"/><circle cx="96" cy="36" r="14" fill="#D49A6A" stroke="#5C4033" stroke-width="3"/><ellipse cx="70" cy="60" rx="36" ry="30" fill="#D49A6A" stroke="#5C4033" stroke-width="3"/><ellipse cx="70" cy="68" rx="14" ry="10" fill="#F5D7B2"/><path d="M51 55 Q56 50 61 55" stroke="#5C4033" stroke-width="3" stroke-linecap="round"/><path d="M79 55 Q84 50 89 55" stroke="#5C4033" stroke-width="3" stroke-linecap="round"/><rect x="42" y="88" width="56" height="40" rx="8" fill="#A8E6CF" stroke="#5C4033" stroke-width="3"/><rect x="65" y="88" width="10" height="40" fill="#FF8DA1" stroke="#5C4033" stroke-width="2"/></svg>`,
+        duoCheer: `<svg class="sticker-bob" viewBox="0 0 140 140" fill="none"><circle cx="28" cy="54" r="10" fill="#C98A5B" stroke="#5C4033" stroke-width="2.6"/><circle cx="62" cy="54" r="10" fill="#C98A5B" stroke="#5C4033" stroke-width="2.6"/><ellipse cx="45" cy="76" rx="26" ry="23" fill="#C98A5B" stroke="#5C4033" stroke-width="2.8"/><circle cx="78" cy="54" r="10" fill="#4A3B32" stroke="#5C4033" stroke-width="2.6"/><circle cx="112" cy="54" r="10" fill="#4A3B32" stroke="#5C4033" stroke-width="2.6"/><ellipse cx="95" cy="76" rx="26" ry="23" fill="#FFFFFF" stroke="#5C4033" stroke-width="2.8"/><path d="M70 42 C70 42 54 31 54 22 C54 17 58 13 63 13 C66 13 68.5 15 70 17.5 C71.5 15 74 13 77 13 C82 13 86 17 86 22 C86 31 70 42 70 42Z" fill="#FF8DA1" stroke="#5C4033" stroke-width="2.4"/></svg>`,
+        bearParty: `<svg class="sticker-bob" viewBox="0 0 140 140" fill="none"><circle cx="40" cy="44" r="15" fill="#C98A5B" stroke="#5C4033" stroke-width="3"/><circle cx="100" cy="44" r="15" fill="#C98A5B" stroke="#5C4033" stroke-width="3"/><ellipse cx="70" cy="76" rx="40" ry="34" fill="#C98A5B" stroke="#5C4033" stroke-width="3"/><ellipse cx="70" cy="86" rx="16" ry="12" fill="#F2CFA0"/><path d="M51 70 Q56 64 61 70" stroke="#5C4033" stroke-width="3" stroke-linecap="round"/><path d="M79 70 Q84 64 89 70" stroke="#5C4033" stroke-width="3" stroke-linecap="round"/><path d="M53 46 L70 10 L87 46 Z" fill="#FFD166" stroke="#5C4033" stroke-width="3"/></svg>`
+      };
+      return map[name] || map.bearWave;
+    }
+    function escapeHtml(s) {
+      return String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    /* ============================================================
+       C. STATE APLIKASI
+       ============================================================ */
+    const LS_KEY = "birthdayCardState_v2";
+    const LS_UNLOCK = "birthdayGalleryUnlocked_v1";
+    const DEFAULT_CFG = JSON.parse(JSON.stringify(window.DEFAULT_BIRTHDAY_CONFIG));
+    let appState = JSON.parse(JSON.stringify(DEFAULT_CFG));
+    let photoSrcCache = {};
+    let uploadedAudioBlobUrl = null;
+    let uploadedAudioMeta = null;
+    let currentSlideIdx = 0;
+    let galleryIdx = 0;
+    let candles = [true, true, true];
+    let typingTimer = null;
+    let isTyping = false;
+    let fullMsgText = "";
+    let galleryUnlocked = false;
+
+    function unlockGalleryButton() {
+      if (galleryUnlocked) return;
+      galleryUnlocked = true;
+      try { localStorage.setItem(LS_UNLOCK, "1"); } catch {}
+      const btn = document.getElementById("btn-top-gallery");
+      if (btn) btn.classList.remove("hidden");
+    }
+
+    function applyTheme(t) {
+      const ok = ["kuning", "pink", "biru", "lavender", "mint"].includes(t) ? t : "kuning";
+      document.documentElement.setAttribute("data-theme", ok);
+      appState.theme = ok;
+    }
+    function formatTokens(str) {
+      return String(str || "")
+        .replace(/\[Nama\]/gi, appState.receiver || "Kamu")
+        .replace(/\[Pengirim\]/gi, appState.sender || "Aku")
+        .replace(/\[Umur\]/gi, appState.age ? `(${appState.age})` : "");
+    }
+    function persistState() {
+      try { localStorage.setItem(LS_KEY, JSON.stringify(appState)); } catch {}
+    }
+
+    /* Migrasi data lama: urutan lama (galeri sebelum tiup lilin) -> urutan baru */
+    function migrateOldOrder() {
+      try {
+        if (!Array.isArray(appState.slides) || appState.slides.length < 6) return;
+        const gi = appState.slides.findIndex((s) => s && s.type === "gallery");
+        const ci = appState.slides.findIndex((s) => s && s.type === "cake");
+        if (gi >= 0 && ci >= 0 && gi < ci) {
+          const tmp = appState.slides[gi];
+          appState.slides[gi] = appState.slides[ci];
+          appState.slides[ci] = tmp;
+          // gallery sekarang di index ci, cake di index gi
+          const tgA = "slide" + (gi + 1);
+          const tgB = "slide" + (ci + 1);
+          (appState.photos || []).forEach((p) => {
+            if (p.target === tgA) p.target = tgB;
+            else if (p.target === tgB) p.target = tgA;
+          });
+          // Teks tombol disesuaikan
+          appState.slides[ci].btnText = "Lanjut"; // galeri -> lanjut ke penutup
+          if (!appState.slides[gi].btnText || /tiup lilin/i.test(appState.slides[gi].btnText)) {
+            appState.slides[gi].btnText = "Lanjut";
+          }
+          // Update pesan kue lama jika masih template lama
+          if (appState.slides[gi].msg && /tekan tombol tiup lilin/i.test(appState.slides[gi].msg)) {
+            appState.slides[gi].msg = "Ketuk lilin satu per satu untuk meniupnya ya! 🕯️";
+          }
+          // Slide "Makasih Ya!" sebelumnya mengarah ke galeri
+          const thanksIdx = appState.slides.findIndex((s) => s && /makasih ya/i.test(s.title || ""));
+          if (thanksIdx >= 0 && /lihat foto/i.test(appState.slides[thanksIdx].btnText || "")) {
+            appState.slides[thanksIdx].btnText = "Tiup Lilin 🕯️";
+          }
+          persistState();
+        }
+      } catch {}
+    }
+
+    async function loadState() {
+      const q = new URLSearchParams(window.location.search);
+      const isViewMode = q.get("view") === "1";
+
+      try {
+        if (!isViewMode) {
+          const saved = localStorage.getItem(LS_KEY);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            appState = {
+              ...DEFAULT_CFG,
+              ...parsed,
+              music: { ...DEFAULT_CFG.music, ...(parsed.music || {}) },
+              photos: Array.isArray(parsed.photos) ? parsed.photos : [],
+              slides: Array.isArray(parsed.slides) && parsed.slides.length === DEFAULT_CFG.slides.length ? parsed.slides : DEFAULT_CFG.slides
+            };
+          }
+        }
+      } catch {}
+
+      migrateOldOrder();
+
+      if (q.get("to")) appState.receiver = q.get("to").slice(0, 40);
+      if (q.get("from")) appState.sender = q.get("from").slice(0, 40);
+      if (q.get("age")) appState.age = q.get("age").slice(0, 20);
+      if (q.get("theme")) appState.theme = q.get("theme");
+
+      let showEdit = appState.showEditButton !== false;
+      if (isViewMode) showEdit = false;
+      else if (q.get("edit") === "1") showEdit = true;
+      const editBtn = document.getElementById("btn-open-edit");
+      if (showEdit) editBtn.classList.remove("hidden");
+      else editBtn.classList.add("hidden");
+
+      applyTheme(appState.theme);
+      document.getElementById("env-title-el").textContent = appState.envelopeTitle || "Ada pesan buat kamu";
+      document.getElementById("env-subtitle-el").textContent = appState.envelopeSubtitle || "Tekan untuk membuka ✨";
+
+      if (!isViewMode) {
+        for (const p of appState.photos) {
+          if (p.source === "upload") {
+            const dataUrl = await dbGet("photo_" + p.id);
+            if (dataUrl) photoSrcCache[p.id] = dataUrl;
+          }
+        }
+        const savedAudio = await dbGet("music_blob");
+        const savedMeta = await dbGet("music_meta");
+        if (savedAudio instanceof Blob) {
+          uploadedAudioBlobUrl = URL.createObjectURL(savedAudio);
+          uploadedAudioMeta = savedMeta || { name: "audio_upload", size: savedAudio.size };
+        }
+      }
+      updateVinylUI();
+    }
+
+    function getPhotoSrc(p) {
+      if (!p) return "";
+      if (p.source === "embed" && p.dataUrl) return p.dataUrl;
+      if (p.source === "upload") return photoSrcCache[p.id] || "";
+      return p.url || "";
+    }
+    function getSlidePhoto(slideIdx) {
+      const target = "slide" + (slideIdx + 1);
+      return appState.photos.find((p) => p.target === target) || null;
+    }
+
+    /* ============================================================
+       D. KOMPRESI FOTO
+       ============================================================ */
+    function compressImageFile(file, maxDim = 1200, quality = 0.8) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = reject;
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxDim || height > maxDim) {
+              if (width > height) { height = Math.round((height * maxDim) / width); width = maxDim; }
+              else { width = Math.round((width * maxDim) / height); height = maxDim; }
+            }
+            const c = document.createElement("canvas");
+            c.width = width; c.height = height;
+            c.getContext("2d").drawImage(img, 0, 0, width, height);
+            resolve(c.toDataURL("image/jpeg", quality));
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    /* ============================================================
+       E. AUDIO ENGINE
+       ============================================================ */
+    let audioCtx = null;
+    let htmlAudio = new Audio();
+    let isPlaying = false;
+    let isMuted = false;
+    let synthTimer = null;
+    let noteIdx = 0;
+
+    const HBD_NOTES = [
+      [392.0, 0.75], [392.0, 0.25], [440.0, 1], [392.0, 1], [523.25, 1], [493.88, 2],
+      [392.0, 0.75], [392.0, 0.25], [440.0, 1], [392.0, 1], [587.33, 1], [523.25, 2],
+      [392.0, 0.75], [392.0, 0.25], [783.99, 1], [659.25, 1], [523.25, 1], [493.88, 1], [440.0, 1.5],
+      [698.46, 0.75], [698.46, 0.25], [659.25, 1], [523.25, 1], [587.33, 1], [523.25, 2.2]
+    ];
+
+    function ensureAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+    }
+    function playTone(freq, sec, type = "sine", vol = 0.08) {
+      if (isMuted || !audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      const scaledVol = vol * ((appState.music.volume ?? 75) / 100);
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.exponentialRampToValueAtTime(Math.max(0.0001, scaledVol), now + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + sec);
+      osc.connect(g); g.connect(audioCtx.destination);
+      osc.start(now); osc.stop(now + sec + 0.02);
+    }
+    function playClickSfx() { ensureAudioCtx(); playTone(620, 0.08, "sine", 0.08); }
+    function playSynthStep() {
+      if (!isPlaying || isMuted) return;
+      const [f, beats] = HBD_NOTES[noteIdx % HBD_NOTES.length];
+      const isPop = appState.music.style === "pop";
+      const tempo = isPop ? 290 : 410;
+      const dur = beats * tempo;
+      playTone(f, (dur / 1000) * 0.9, isPop ? "triangle" : "sine", 0.09);
+      noteIdx++;
+      if (!appState.music.loop && noteIdx >= HBD_NOTES.length) { stopMusic(); return; }
+      synthTimer = setTimeout(playSynthStep, dur);
+    }
+    function getMusicSrc() {
+      const m = appState.music;
+      if (m.mode === "builtin") return "";
+      if (m.mode === "upload") return uploadedAudioBlobUrl || m.dataUrl || "";
+      return m.url || "";
+    }
+    function startMusic() {
+      ensureAudioCtx(); stopMusic(); isPlaying = true;
+      const mode = appState.music.mode || "builtin";
+      const src = getMusicSrc();
+      if ((mode === "upload" || mode === "url") && src) {
+        htmlAudio.src = src;
+        htmlAudio.loop = !!appState.music.loop;
+        htmlAudio.volume = Math.max(0, Math.min(1, (appState.music.volume ?? 75) / 100));
+        htmlAudio.muted = isMuted;
+        htmlAudio.play().catch(() => {
+          showToast("Audio gagal dimuat, beralih ke musik bawaan 🎵");
+          noteIdx = 0; playSynthStep();
+        });
+      } else {
+        noteIdx = 0; playSynthStep();
+      }
+      updateVinylUI();
+    }
+    function stopMusic() {
+      isPlaying = false;
+      clearTimeout(synthTimer); synthTimer = null;
+      htmlAudio.pause();
+      updateVinylUI();
+    }
+    function updateVinylUI() {
+      const titleEl = document.getElementById("vinyl-title");
+      const statusEl = document.getElementById("vinyl-status");
+      const disc = document.getElementById("vinyl-disc");
+      const playBtn = document.getElementById("btn-vinyl-play");
+      const muteBtn = document.getElementById("btn-vinyl-mute");
+      titleEl.textContent = appState.music.title || "Happy Birthday";
+      statusEl.textContent = isPlaying ? (isMuted ? "Dibisukan" : "Sedang diputar") : "Dijeda";
+      disc.classList.toggle("playing", isPlaying && !isMuted);
+      playBtn.textContent = isPlaying ? "⏸" : "▶";
+      muteBtn.textContent = isMuted ? "🔇" : "🔊";
+      document.getElementById("vinyl-vol").value = appState.music.volume ?? 75;
+    }
+
+    /* ============================================================
+       F. CONFETTI
+       ============================================================ */
+    const canvas = document.getElementById("confetti-canvas");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+    let rafId = null;
+    function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+    function burstConfetti(count = 60, originY = 0.5) {
+      const colors = ["#ff8da1", "#ffd166", "#a8e6cf", "#80c4f4", "#cfb4ff", "#ffb3c6"];
+      const cx = canvas.width / 2;
+      const cy = canvas.height * originY;
+      for (let i = 0; i < count; i++) {
+        const a = Math.random() * Math.PI * 2;
+        const s = 3 + Math.random() * 8;
+        particles.push({ x: cx, y: cy, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 4, size: 6 + Math.random() * 6, color: colors[i % colors.length], rot: Math.random() * 360, vr: (Math.random() - 0.5) * 10, life: 1 });
+      }
+      if (!rafId) animateConfetti();
+    }
+    function animateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles = particles.filter((p) => p.life > 0.02);
+      particles.forEach((p) => {
+        p.x += p.vx; p.y += p.vy; p.vy += 0.22; p.rot += p.vr; p.life -= 0.012;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate((p.rot * Math.PI) / 180);
+        ctx.globalAlpha = Math.max(0, p.life); ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.65);
+        ctx.restore();
+      });
+      rafId = particles.length ? requestAnimationFrame(animateConfetti) : null;
+    }
+
+    /* ============================================================
+       G. RENDER SLIDE
+       ============================================================ */
+    const envelopeScreen = document.getElementById("envelope-screen");
+    const popupScreen = document.getElementById("popup-screen");
+    const slideVisual = document.getElementById("slide-visual");
+    const slideTitle = document.getElementById("slide-title");
+    const slideMessage = document.getElementById("slide-message");
+    const slideActions = document.getElementById("slide-actions");
+
+    function typeText(text) {
+      clearInterval(typingTimer);
+      fullMsgText = text; isTyping = true;
+      slideMessage.innerHTML = `<span class="cursor-blink"></span>`;
+      let i = 0;
+      typingTimer = setInterval(() => {
+        if (i < text.length) {
+          i++;
+          slideMessage.innerHTML = escapeHtml(text.slice(0, i)) + `<span class="cursor-blink"></span>`;
+        } else { finishTyping(); }
+      }, 24);
+    }
+    function finishTyping() {
+      clearInterval(typingTimer); isTyping = false;
+      slideMessage.textContent = fullMsgText;
+    }
+    function openLightbox(src, caption) {
+      document.getElementById("lightbox-img").src = src;
+      document.getElementById("lightbox-caption").textContent = caption || "";
+      document.getElementById("lightbox-modal").classList.remove("hidden");
+    }
+
+    function buildCakeSVG() {
+      const xs = [54, 80, 106];
+      const candlesSvg = xs.map((x, idx) => {
+        const lit = candles[idx];
+        const hitbox = lit ? `<rect x="${x - 13}" y="6" width="26" height="60" fill="transparent" pointer-events="all"/>` : "";
+        const flame = lit
+          ? `<path class="candle-flame" d="M${x} 13 C${x + 8} 22 ${x + 8} 31 ${x} 34 C${x - 8} 31 ${x - 8} 22 ${x} 13Z" fill="#ff9f1c" stroke="#5c4033" stroke-width="2"/>`
+          : `<circle class="smoke-puff" cx="${x}" cy="24" r="5" fill="#dcdcdc"/>`;
+        return `
+        <g class="candle-hit ${lit ? "" : "candle-out"}" data-candle="${idx}">
+          ${hitbox}
+          <rect x="${x - 5}" y="38" width="10" height="22" rx="3" fill="${idx === 1 ? '#80c4f4' : '#ff8da1'}" stroke="#5c4033" stroke-width="2.4"/>
+          <line x1="${x}" y1="33" x2="${x}" y2="39" stroke="#5c4033" stroke-width="2.4" stroke-linecap="round"/>
+          ${flame}
+        </g>`;
+      }).join("");
+      return `<div class="cake-wrap"><svg viewBox="0 0 160 140" width="160" height="140" fill="none">
+        <ellipse cx="80" cy="126" rx="64" ry="10" fill="#fffdf5" stroke="#5c4033" stroke-width="3"/>
+        <rect x="28" y="86" width="104" height="38" rx="10" fill="#ffe599" stroke="#5c4033" stroke-width="3"/>
+        <path d="M28 98 Q44 108 60 98 Q76 108 92 98 Q108 108 132 98 V90 Q132 86 126 86 H34 Q28 86 28 90Z" fill="#ff9eb1" stroke="#5c4033" stroke-width="2.4"/>
+        <rect x="42" y="58" width="76" height="30" rx="8" fill="#fff3c4" stroke="#5c4033" stroke-width="3"/>
+        ${candlesSvg}
+      </svg></div>`;
+    }
+
+    function renderSlide(idx, opts = {}) {
+      currentSlideIdx = idx;
+      const total = appState.slides.length;
+      const slide = appState.slides[idx];
+
+      document.getElementById("popup-filename").textContent = "Pesan Spesial";
+      document.getElementById("progress-fill").style.width = `${((idx + 1) / total) * 100}%`;
+      document.getElementById("progress-text").textContent = `${idx + 1} / ${total}`;
+
+      if (slide.confetti) burstConfetti(70, 0.45);
+
+      // Buka kunci tombol galeri begitu halaman Galeri Kenangan benar-benar dibuka
+      if (slide.type === "gallery") unlockGalleryButton();
+
+      const slidePhoto = getSlidePhoto(idx);
+      const allCandlesOut = candles.every((c) => !c);
+
+      if (slide.type === "gallery") {
+        renderGalleryVisual();
+      } else if (slide.type === "cake") {
+        const spSrc = slidePhoto ? getPhotoSrc(slidePhoto) : "";
+        const photoHtml = spSrc ? `<div class="cake-photo"><div class="polaroid small" id="cake-polaroid-btn" style="transform:rotate(-2deg)">
+            <img src="${escapeHtml(spSrc)}" alt="${escapeHtml(slidePhoto.caption)}" />
+            <span class="polaroid-caption">${escapeHtml(slidePhoto.caption || "Foto Spesial")}</span>
+          </div></div>` : "";
+        slideVisual.innerHTML = photoHtml + buildCakeSVG();
+        if (spSrc) {
+          const cp = document.getElementById("cake-polaroid-btn");
+          if (cp) cp.addEventListener("click", () => openLightbox(spSrc, slidePhoto.caption));
+        }
+        slideVisual.querySelectorAll("[data-candle]").forEach((el) => {
+          el.addEventListener("click", () => {
+            const cIdx = Number(el.getAttribute("data-candle"));
+            if (!candles[cIdx]) return;
+            candles[cIdx] = false;
+            playClickSfx();
+            renderSlide(idx, { skipTyping: true });
+            if (candles.every((c) => !c)) burstConfetti(110, 0.4);
+          });
+        });
+      } else if (slide.type === "final") {
+        const finalPhoto = slidePhoto || appState.photos.find((p) => p.target === "avatar");
+        const src = getPhotoSrc(finalPhoto);
+        slideVisual.innerHTML = src
+          ? `<img src="${escapeHtml(src)}" class="avatar-end" alt="Foto Penutup" onerror="this.style.display='none'" />`
+          : `<div class="sticker-stage">${getStickerSVG(slide.sticker || "bearParty")}</div>`;
+      } else if (slidePhoto && getPhotoSrc(slidePhoto)) {
+        const pSrc = getPhotoSrc(slidePhoto);
+        slideVisual.innerHTML = `<div class="sticker-stage has-photo">
+          <div class="polaroid" style="transform:rotate(-2deg)" id="slide-polaroid-btn">
+            <img src="${escapeHtml(pSrc)}" alt="${escapeHtml(slidePhoto.caption)}" onerror="this.parentElement.outerHTML=getStickerSVG('${slide.sticker || "bearWave"}')" />
+            <span class="polaroid-caption">${escapeHtml(slidePhoto.caption || "Foto Spesial")}</span>
+          </div>
+        </div>`;
+        const pBtn = document.getElementById("slide-polaroid-btn");
+        if (pBtn) pBtn.addEventListener("click", () => openLightbox(pSrc, slidePhoto.caption));
+      } else {
+        slideVisual.innerHTML = `<div class="sticker-stage">${getStickerSVG(slide.sticker || "bearWave")}</div>`;
+      }
+
+      // Judul & pesan (khusus slide kue yang semua lilinnya sudah padam)
+      let titleText = formatTokens(slide.title);
+      let msgText = formatTokens(slide.msg);
+      if (slide.type === "cake" && allCandlesOut) {
+        titleText = "Yeay! Make a Wish! 🎉";
+        msgText = "Semua lilin sudah padam! Semoga semua harapanmu terkabul ya.";
+      }
+      slideTitle.textContent = titleText;
+      if (opts.skipTyping) {
+        clearInterval(typingTimer);
+        isTyping = false;
+        fullMsgText = msgText;
+        slideMessage.textContent = msgText;
+      } else {
+        typeText(msgText);
+      }
+
+      const backBtn = idx > 0 ? `<button type="button" class="retro-btn btn-secondary" id="btn-prev-slide">Kembali</button>` : "";
+      let mainBtn = "";
+      if (slide.type === "cake" && !allCandlesOut) {
+        // Tombol "Lanjut" belum muncul sampai semua lilin padam
+        mainBtn = "";
+      } else if (slide.type === "final") {
+        mainBtn = `<button type="button" class="retro-btn" id="btn-replay">Ulangi dari Awal ↺</button>
+                   <button type="button" class="retro-btn btn-secondary" id="btn-open-gal">Buka Galeri Foto</button>`;
+      } else {
+        mainBtn = `<button type="button" class="retro-btn" id="btn-next-slide">${escapeHtml(slide.btnText || "Lanjut")}</button>`;
+      }
+      slideActions.innerHTML = backBtn + mainBtn;
+
+      const prevEl = document.getElementById("btn-prev-slide");
+      if (prevEl) prevEl.addEventListener("click", () => { playClickSfx(); renderSlide(idx - 1); });
+      const nextEl = document.getElementById("btn-next-slide");
+      if (nextEl) nextEl.addEventListener("click", () => { playClickSfx(); if (idx + 1 < total) renderSlide(idx + 1); });
+      const repEl = document.getElementById("btn-replay");
+      if (repEl) repEl.addEventListener("click", () => { candles = [true, true, true]; popupScreen.classList.add("hidden"); envelopeScreen.classList.remove("hidden"); document.getElementById("btn-open-envelope").classList.remove("opening"); });
+      const galEl = document.getElementById("btn-open-gal");
+      if (galEl) galEl.addEventListener("click", () => { const gIdx = appState.slides.findIndex((s) => s.type === "gallery"); if (gIdx >= 0) renderSlide(gIdx); });
+    }
+
+    function renderGalleryVisual() {
+      const photos = appState.photos;
+      if (!photos.length) {
+        slideVisual.innerHTML = `<div class="polaroid" style="transform:rotate(-2deg);margin:6px auto 12px;">
+          <div style="width:190px;height:140px;display:flex;align-items:center;justify-content:center;background:var(--bg-base);border-radius:4px;">${getStickerSVG("duoCheer")}</div>
+          <span class="polaroid-caption">Belum ada foto. Tambah di tombol Edit → Foto!</span>
+        </div>`;
+        return;
+      }
+      if (galleryIdx >= photos.length) galleryIdx = 0;
+      const p = photos[galleryIdx];
+      const src = getPhotoSrc(p);
+      slideVisual.innerHTML = `<div class="gallery-grid">
+        <div class="gallery-viewer">
+          <button type="button" class="retro-btn btn-sm btn-secondary" id="gal-prev">‹</button>
+          <div class="polaroid" style="transform:rotate(${galleryIdx % 2 === 0 ? -2 : 2}deg)" id="gal-main-pic">
+            <img src="${escapeHtml(src)}" alt="${escapeHtml(p.caption)}" />
+            <span class="polaroid-caption">${escapeHtml(p.caption || "Kenangan #" + (galleryIdx + 1))}</span>
+          </div>
+          <button type="button" class="retro-btn btn-sm btn-secondary" id="gal-next">›</button>
+        </div>
+        <div class="gallery-thumbs">
+          ${photos.map((item, i) => `<button type="button" class="gallery-thumb-btn ${i === galleryIdx ? "active" : ""}" data-gidx="${i}"><img src="${escapeHtml(getPhotoSrc(item))}" alt="thumb" /></button>`).join("")}
+        </div>
+      </div>`;
+      document.getElementById("gal-prev").addEventListener("click", () => { galleryIdx = (galleryIdx - 1 + photos.length) % photos.length; renderGalleryVisual(); });
+      document.getElementById("gal-next").addEventListener("click", () => { galleryIdx = (galleryIdx + 1) % photos.length; renderGalleryVisual(); });
+      document.getElementById("gal-main-pic").addEventListener("click", () => openLightbox(src, p.caption));
+      slideVisual.querySelectorAll("[data-gidx]").forEach((b) => b.addEventListener("click", () => { galleryIdx = Number(b.getAttribute("data-gidx")); renderGalleryVisual(); }));
+    }
+
+    /* ============================================================
+       H. PANEL EDIT
+       ============================================================ */
+    const editModal = document.getElementById("edit-modal");
+    const toastEl = document.getElementById("toast");
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      setTimeout(() => toastEl.classList.remove("show"), 2600);
+    }
+
+    function slidePhotoSlotHTML(i) {
+      const sp = getSlidePhoto(i);
+      const src = sp ? getPhotoSrc(sp) : "";
+      return `${src
+        ? `<img class="slide-photo-preview" src="${escapeHtml(src)}" alt="Foto slide ${i + 1}" />`
+        : `<div class="slide-photo-empty">Belum ada foto</div>`}
+        <div class="slide-photo-controls">
+          <label class="retro-btn btn-sm" style="cursor:pointer;justify-content:center;user-select:none;">
+            📷 Pilih Foto
+            <input class="visually-hidden" type="file" accept="image/*" />
+          </label>
+          ${src ? `<button type="button" class="retro-btn btn-sm btn-pink">Hapus Foto</button>` : ``}
+        </div>`;
+    }
+
+    function bindSlidePhotoSlot(container, i) {
+      const input = container.querySelector('input[type="file"]');
+      if (input) {
+        input.addEventListener("change", async (e) => {
+          const f = e.target.files && e.target.files[0];
+          if (!f) return;
+          await setSlidePhoto(i, f);
+          refreshSlidePhotoSlot(i);
+          e.target.value = "";
+        });
+      }
+      const del = container.querySelector("button.btn-pink");
+      if (del) {
+        del.addEventListener("click", async () => {
+          await removeSlidePhoto(i);
+          refreshSlidePhotoSlot(i);
+        });
+      }
+    }
+
+    function refreshSlidePhotoSlot(i) {
+      const container = document.querySelector(`[data-spslot="${i}"]`);
+      if (!container) return;
+      container.innerHTML = slidePhotoSlotHTML(i);
+      bindSlidePhotoSlot(container, i);
+    }
+
+    async function setSlidePhoto(slideIdx, file) {
+      const target = "slide" + (slideIdx + 1);
+      let caption = file.name.replace(/\.[^.]+$/, "");
+      const existingIdx = appState.photos.findIndex((p) => p.target === target);
+      if (existingIdx >= 0) {
+        const ex = appState.photos[existingIdx];
+        if (ex.caption) caption = ex.caption;
+        if (ex.source === "upload") await dbDelete("photo_" + ex.id);
+        appState.photos.splice(existingIdx, 1);
+      }
+      const dataUrl = await compressImageFile(file, 1200, 0.8);
+      const id = "u" + Date.now() + Math.random().toString(36).slice(2, 6);
+      await dbPut("photo_" + id, dataUrl);
+      photoSrcCache[id] = dataUrl;
+      appState.photos.push({ id, source: "upload", caption, target });
+      persistState();
+      updateEmbedEstimate();
+      renderPhotoEditorList();
+      if (!popupScreen.classList.contains("hidden")) renderSlide(currentSlideIdx);
+    }
+
+    async function removeSlidePhoto(slideIdx) {
+      const target = "slide" + (slideIdx + 1);
+      const idx = appState.photos.findIndex((p) => p.target === target);
+      if (idx < 0) return;
+      const removed = appState.photos.splice(idx, 1)[0];
+      if (removed.source === "upload") { await dbDelete("photo_" + removed.id); delete photoSrcCache[removed.id]; }
+      persistState();
+      updateEmbedEstimate();
+      renderPhotoEditorList();
+      if (!popupScreen.classList.contains("hidden")) renderSlide(currentSlideIdx);
+    }
+
+    function renderSlidesEditor() {
+      const list = document.getElementById("slides-editor-list");
+      list.innerHTML = appState.slides.map((s, i) => `
+        <div class="slide-edit-item">
+          <div class="field-hint">Slide ${i + 1}</div>
+          <input class="field-input" data-stitle="${i}" value="${escapeHtml(s.title)}" />
+          <textarea class="field-textarea" data-smsg="${i}">${escapeHtml(s.msg)}</textarea>
+          <div class="slide-photo-slot" data-spslot="${i}">${slidePhotoSlotHTML(i)}</div>
+        </div>`).join("");
+      list.querySelectorAll("[data-spslot]").forEach((container) => {
+        bindSlidePhotoSlot(container, Number(container.getAttribute("data-spslot")));
+      });
+    }
+
+    function openEditModal(tabName = "ucapan") {
+      document.getElementById("input-receiver").value = appState.receiver;
+      document.getElementById("input-sender").value = appState.sender;
+      document.getElementById("input-age").value = appState.age || "";
+      document.getElementById("input-env-title").value = appState.envelopeTitle;
+      document.querySelectorAll("[data-set-theme]").forEach((b) => b.classList.toggle("active", b.getAttribute("data-set-theme") === appState.theme));
+
+      renderSlidesEditor();
+      renderPhotoEditorList();
+      syncMusicEditorUI();
+      updateEmbedEstimate();
+      switchTab(tabName);
+      editModal.classList.remove("hidden");
+    }
+
+    function switchTab(name) {
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.getAttribute("data-tab") === name));
+      ["ucapan", "foto", "musik", "github"].forEach((t) => document.getElementById("panel-" + t).classList.toggle("hidden", t !== name));
+    }
+
+    function renderPhotoEditorList() {
+      const countEl = document.getElementById("photo-count");
+      if (countEl) countEl.textContent = String(appState.photos.length);
+      const list = document.getElementById("photo-editor-list");
+      if (!list) return;
+      if (!appState.photos.length) {
+        list.innerHTML = `<div class="field-hint">Belum ada foto. Upload foto atau tambah lewat URL di atas.</div>`;
+        return;
+      }
+      list.innerHTML = appState.photos.map((p, i) => `
+        <div class="photo-edit-item">
+          <div class="photo-edit-top">
+            <img class="photo-edit-thumb" src="${escapeHtml(getPhotoSrc(p))}" alt="preview" />
+            <div style="flex:1;display:flex;flex-direction:column;gap:5px;">
+              <input class="field-input" data-pcap="${i}" value="${escapeHtml(p.caption)}" placeholder="Caption foto" />
+              <select class="field-select" data-ptarget="${i}">
+                <option value="gallery" ${p.target === "gallery" ? "selected" : ""}>Hanya Galeri</option>
+                <option value="slide1" ${p.target === "slide1" ? "selected" : ""}>Galeri + Slide 1</option>
+                <option value="slide2" ${p.target === "slide2" ? "selected" : ""}>Galeri + Slide 2</option>
+                <option value="slide3" ${p.target === "slide3" ? "selected" : ""}>Galeri + Slide 3</option>
+                <option value="slide4" ${p.target === "slide4" ? "selected" : ""}>Galeri + Slide 4</option>
+                <option value="slide5" ${p.target === "slide5" ? "selected" : ""}>Galeri + Slide 5</option>
+                <option value="slide6" ${p.target === "slide6" ? "selected" : ""}>Galeri + Slide 6</option>
+                <option value="slide7" ${p.target === "slide7" ? "selected" : ""}>Galeri + Slide 7</option>
+                <option value="avatar" ${p.target === "avatar" ? "selected" : ""}>Avatar Penutup</option>
+              </select>
+            </div>
+          </div>
+          <div class="photo-edit-actions">
+            <button type="button" class="retro-btn btn-sm btn-secondary" data-pmoveup="${i}">↑</button>
+            <button type="button" class="retro-btn btn-sm btn-secondary" data-pmovedn="${i}">↓</button>
+            <button type="button" class="retro-btn btn-sm btn-pink" data-pdel="${i}">Hapus</button>
+          </div>
+        </div>`).join("");
+
+      list.querySelectorAll("[data-pcap]").forEach((el) => el.addEventListener("input", () => { appState.photos[Number(el.getAttribute("data-pcap"))].caption = el.value; }));
+      list.querySelectorAll("[data-ptarget]").forEach((el) => el.addEventListener("change", () => { appState.photos[Number(el.getAttribute("data-ptarget"))].target = el.value; }));
+      list.querySelectorAll("[data-pmoveup]").forEach((el) => el.addEventListener("click", () => {
+        const i = Number(el.getAttribute("data-pmoveup"));
+        if (i > 0) { [appState.photos[i - 1], appState.photos[i]] = [appState.photos[i], appState.photos[i - 1]]; renderPhotoEditorList(); }
+      }));
+      list.querySelectorAll("[data-pmovedn]").forEach((el) => el.addEventListener("click", () => {
+        const i = Number(el.getAttribute("data-pmovedn"));
+        if (i + 1 < appState.photos.length) { [appState.photos[i + 1], appState.photos[i]] = [appState.photos[i], appState.photos[i + 1]]; renderPhotoEditorList(); }
+      }));
+      list.querySelectorAll("[data-pdel]").forEach((el) => el.addEventListener("click", async () => {
+        const i = Number(el.getAttribute("data-pdel"));
+        const removed = appState.photos.splice(i, 1)[0];
+        if (removed && removed.source === "upload") { await dbDelete("photo_" + removed.id); delete photoSrcCache[removed.id]; }
+        renderPhotoEditorList();
+        updateEmbedEstimate();
+      }));
+    }
+
+    function syncMusicEditorUI() {
+      const m = appState.music;
+      document.getElementById("input-music-mode").value = m.mode || "builtin";
+      document.getElementById("input-music-style").value = m.style || "musicbox";
+      document.getElementById("input-music-url").value = m.url || "";
+      document.getElementById("input-music-title").value = m.title || "Happy Birthday";
+      document.getElementById("input-music-vol").value = m.volume ?? 75;
+      document.getElementById("input-music-loop").checked = !!m.loop;
+      document.getElementById("input-music-autoplay").checked = !!m.autoplay;
+      document.getElementById("music-builtin-box").classList.toggle("hidden", m.mode !== "builtin");
+      document.getElementById("music-upload-box").classList.toggle("hidden", m.mode !== "upload");
+      document.getElementById("music-url-box").classList.toggle("hidden", m.mode !== "url");
+      const info = document.getElementById("music-upload-info");
+      const rmBtn = document.getElementById("btn-remove-music-file");
+      if (uploadedAudioMeta) {
+        info.textContent = `File tersimpan: ${uploadedAudioMeta.name} (${Math.round(uploadedAudioMeta.size / 1024)} KB)`;
+        rmBtn.classList.remove("hidden");
+      } else if (m.dataUrl) {
+        info.textContent = "File audio sudah ter-embed di HTML ini.";
+        rmBtn.classList.add("hidden");
+      } else {
+        info.textContent = "Belum ada file audio yang diunggah.";
+        rmBtn.classList.add("hidden");
+      }
+    }
+
+    function updateEmbedEstimate() {
+      let bytes = 0;
+      appState.photos.forEach((p) => {
+        if (p.source === "upload" && photoSrcCache[p.id]) bytes += photoSrcCache[p.id].length;
+        else if (p.source === "embed" && p.dataUrl) bytes += p.dataUrl.length;
+      });
+      if (appState.music.dataUrl) bytes += appState.music.dataUrl.length;
+      if (uploadedAudioMeta && uploadedAudioMeta.size) bytes += Math.round(uploadedAudioMeta.size * 1.37);
+      const kb = Math.round(bytes / 1024);
+      const warn = kb > 2500 ? " (Cukup besar, tapi tetap bisa)" : "";
+      const el = document.getElementById("embed-size-info");
+      if (el) el.textContent = `Estimasi ukuran tambahan di file HTML: ~${kb} KB${warn}`;
+    }
+
+    function saveEditorFields() {
+      appState.receiver = document.getElementById("input-receiver").value.trim() || "Kamu";
+      appState.sender = document.getElementById("input-sender").value.trim() || "Aku";
+      appState.age = document.getElementById("input-age").value.trim();
+      appState.envelopeTitle = document.getElementById("input-env-title").value.trim() || "Ada pesan buat kamu";
+      document.getElementById("env-title-el").textContent = appState.envelopeTitle;
+
+      document.querySelectorAll("[data-stitle]").forEach((el) => { appState.slides[Number(el.getAttribute("data-stitle"))].title = el.value; });
+      document.querySelectorAll("[data-smsg]").forEach((el) => { appState.slides[Number(el.getAttribute("data-smsg"))].msg = el.value; });
+
+      appState.music.mode = document.getElementById("input-music-mode").value;
+      appState.music.style = document.getElementById("input-music-style").value;
+      appState.music.url = document.getElementById("input-music-url").value.trim();
+      appState.music.title = document.getElementById("input-music-title").value.trim() || "Happy Birthday";
+      appState.music.volume = Number(document.getElementById("input-music-vol").value) || 75;
+      appState.music.loop = document.getElementById("input-music-loop").checked;
+      appState.music.autoplay = document.getElementById("input-music-autoplay").checked;
+
+      persistState();
+      updateVinylUI();
+    }
+
+    function buildExportConfig(embedPhotos = true) {
+      const copy = JSON.parse(JSON.stringify(appState));
+      if (embedPhotos) {
+        copy.photos = (copy.photos || []).map((p) => {
+          if (p.source === "upload" && photoSrcCache[p.id]) return { ...p, source: "embed", dataUrl: photoSrcCache[p.id] };
+          return p;
+        });
+      }
+      return copy;
+    }
+
+    function copyShareLink() {
+      saveEditorFields();
+      const base = window.location.href.split("?")[0].split("#")[0];
+      const params = new URLSearchParams({ to: appState.receiver, from: appState.sender, theme: appState.theme, view: "1" });
+      if (appState.age) params.set("age", appState.age);
+      const url = `${base}?${params.toString()}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => showToast("Link disalin! 💌 Kirim ke penerima.")).catch(() => fallbackCopy(url));
+      } else {
+        fallbackCopy(url);
+      }
+      return url;
+    }
+
+    function fallbackCopy(text) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.top = "-1000px";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast("Link disalin! 💌 Kirim ke penerima.");
+      } catch { showToast("Gagal menyalin link"); }
+    }
+
+    /* ============================================================
+       I. EVENT LISTENERS
+       ============================================================ */
+    function openEnvelope() {
+      const btn = document.getElementById("btn-open-envelope");
+      if (btn.classList.contains("opening")) return;
+      btn.classList.add("opening");
+      burstConfetti(70, 0.5);
+      if (appState.music.autoplay) startMusic();
+      setTimeout(() => {
+        envelopeScreen.classList.add("hidden");
+        popupScreen.classList.remove("hidden");
+        renderSlide(0);
+      }, 480);
+    }
+
+    document.getElementById("btn-open-envelope").addEventListener("click", openEnvelope);
+    document.getElementById("btn-start-cta").addEventListener("click", openEnvelope);
+    document.getElementById("message-box").addEventListener("click", () => { if (isTyping) finishTyping(); });
+    document.getElementById("btn-top-gallery").addEventListener("click", () => {
+      envelopeScreen.classList.add("hidden");
+      popupScreen.classList.remove("hidden");
+      const gIdx = appState.slides.findIndex((s) => s.type === "gallery");
+      renderSlide(gIdx >= 0 ? gIdx : 0);
+    });
+
+    document.getElementById("btn-vinyl-play").addEventListener("click", () => isPlaying ? stopMusic() : startMusic());
+    document.getElementById("vinyl-disc").addEventListener("click", () => isPlaying ? stopMusic() : startMusic());
+    document.getElementById("btn-vinyl-mute").addEventListener("click", () => {
+      isMuted = !isMuted;
+      htmlAudio.muted = isMuted;
+      updateVinylUI();
+    });
+    document.getElementById("vinyl-vol").addEventListener("input", (e) => {
+      appState.music.volume = Number(e.target.value);
+      htmlAudio.volume = appState.music.volume / 100;
+      persistState();
+    });
+
+    document.getElementById("btn-close-lightbox").addEventListener("click", () => document.getElementById("lightbox-modal").classList.add("hidden"));
+    document.getElementById("btn-open-edit").addEventListener("click", () => openEditModal("ucapan"));
+
+    document.getElementById("btn-close-modal").addEventListener("click", () => {
+      saveEditorFields();
+      editModal.classList.add("hidden");
+      if (!popupScreen.classList.contains("hidden")) renderSlide(currentSlideIdx);
+    });
+
+    document.querySelectorAll(".tab-btn").forEach((b) => b.addEventListener("click", () => switchTab(b.getAttribute("data-tab"))));
+    document.querySelectorAll("[data-set-theme]").forEach((b) => b.addEventListener("click", () => {
+      applyTheme(b.getAttribute("data-set-theme"));
+      document.querySelectorAll("[data-set-theme]").forEach((x) => x.classList.toggle("active", x === b));
+      persistState();
+    }));
+
+    document.getElementById("input-photo-file").addEventListener("change", async (e) => {
+      const files = Array.from(e.target.files || []);
+      for (const f of files) {
+        try {
+          const dataUrl = await compressImageFile(f, 1200, 0.8);
+          const id = "u" + Date.now() + Math.random().toString(36).slice(2, 6);
+          await dbPut("photo_" + id, dataUrl);
+          photoSrcCache[id] = dataUrl;
+          appState.photos.push({ id, source: "upload", caption: f.name.replace(/\.[^.]+$/, ""), target: "gallery" });
+        } catch { showToast("Gagal memproses salah satu foto"); }
+      }
+      e.target.value = "";
+      persistState();
+      renderPhotoEditorList();
+      updateEmbedEstimate();
+      showToast(`${files.length} foto ditambahkan 📸`);
+    });
+
+    document.getElementById("btn-add-photo-url").addEventListener("click", () => {
+      const url = document.getElementById("input-photo-url").value.trim();
+      const cap = document.getElementById("input-photo-cap").value.trim();
+      if (!url) return showToast("Masukkan URL atau nama file foto dulu ya");
+      appState.photos.push({ id: "r" + Date.now(), source: "url", url, caption: cap || "Kenangan", target: "gallery" });
+      document.getElementById("input-photo-url").value = "";
+      document.getElementById("input-photo-cap").value = "";
+      persistState();
+      renderPhotoEditorList();
+      showToast("Foto URL ditambahkan");
+    });
+
+    document.getElementById("input-music-mode").addEventListener("change", (e) => {
+      appState.music.mode = e.target.value;
+      if (e.target.value !== "upload") appState.music.dataUrl = "";
+      syncMusicEditorUI();
+    });
+    document.getElementById("input-music-file").addEventListener("change", async (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      await dbPut("music_blob", f);
+      uploadedAudioMeta = { name: f.name, size: f.size };
+      await dbPut("music_meta", uploadedAudioMeta);
+      if (uploadedAudioBlobUrl) URL.revokeObjectURL(uploadedAudioBlobUrl);
+      uploadedAudioBlobUrl = URL.createObjectURL(f);
+      appState.music.mode = "upload";
+      appState.music.dataUrl = "";
+      appState.music.title = f.name.replace(/\.[^.]+$/, "");
+      persistState();
+      syncMusicEditorUI();
+      updateEmbedEstimate();
+      showToast("File audio disimpan lokal 🎵");
+    });
+    document.getElementById("btn-remove-music-file").addEventListener("click", async () => {
+      await dbDelete("music_blob"); await dbDelete("music_meta");
+      uploadedAudioBlobUrl = null; uploadedAudioMeta = null;
+      appState.music.mode = "builtin";
+      appState.music.dataUrl = "";
+      syncMusicEditorUI();
+      updateEmbedEstimate();
+      showToast("File audio dihapus");
+    });
+    document.getElementById("btn-test-music").addEventListener("click", () => { saveEditorFields(); startMusic(); });
+    document.getElementById("btn-stop-music").addEventListener("click", stopMusic);
+
+    document.getElementById("btn-save-close").addEventListener("click", () => {
+      saveEditorFields();
+      editModal.classList.add("hidden");
+      showToast("Perubahan disimpan ✨");
+      if (!popupScreen.classList.contains("hidden")) renderSlide(currentSlideIdx);
+    });
+
+    document.getElementById("btn-copy-link-footer").addEventListener("click", copyShareLink);
+    document.getElementById("btn-copy-link").addEventListener("click", copyShareLink);
+
+    document.getElementById("btn-copy-config").addEventListener("click", () => {
+      saveEditorFields();
+      const cfgText = "window.DEFAULT_BIRTHDAY_CONFIG = " + JSON.stringify(buildExportConfig(true), null, 2) + ";";
+      navigator.clipboard?.writeText(cfgText).then(() => showToast("Blok CONFIG berhasil disalin!")).catch(() => showToast("Gagal menyalin otomatis"));
+    });
+
+    document.getElementById("btn-download-html").addEventListener("click", async () => {
+      saveEditorFields();
+      const copy = buildExportConfig(true);
+      try {
+        const blob = await dbGet("music_blob");
+        if (blob && copy.music.mode === "upload") {
+          copy.music.dataUrl = await blobToDataURL(blob);
+        }
+      } catch {}
+      copy.showEditButton = false;
+      const cfgJson = JSON.stringify(copy, null, 2).replace(/<\//g, "<\\/");
+      let html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      html = html.replace(/<script id="app-config">[\s\S]*?<\/script>/, `<script id="app-config">\n    window.DEFAULT_BIRTHDAY_CONFIG = ${cfgJson};\n  <\/script>`);
+      const blobHtml = new Blob([html], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blobHtml);
+      a.download = "index.html";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      const sizeKb = Math.round(blobHtml.size / 1024);
+      showToast(`index.html (${sizeKb} KB) siap diunggah! 🎉`);
+    });
+
+    document.getElementById("btn-reset-all").addEventListener("click", async () => {
+      localStorage.removeItem(LS_KEY);
+      appState = JSON.parse(JSON.stringify(DEFAULT_CFG));
+      try {
+        for (const k of Object.keys(photoSrcCache)) { await dbDelete("photo_" + k); }
+        await dbDelete("music_blob");
+        await dbDelete("music_meta");
+      } catch {}
+      photoSrcCache = {};
+      uploadedAudioBlobUrl = null;
+      uploadedAudioMeta = null;
+      applyTheme(appState.theme);
+      document.getElementById("env-title-el").textContent = appState.envelopeTitle || "Ada pesan buat kamu";
+      document.getElementById("env-subtitle-el").textContent = appState.envelopeSubtitle || "Tekan untuk membuka ✨";
+      persistState();
+      syncMusicEditorUI();
+      renderPhotoEditorList();
+      updateEmbedEstimate();
+      updateVinylUI();
+      showToast("Direset ke default");
+    });
+
+    /* ============================================================
+       INIT
+       ============================================================ */
+    function initUI() {
+      envelopeScreen.classList.remove("hidden");
+      popupScreen.classList.add("hidden");
+      document.getElementById("btn-open-envelope").classList.remove("opening");
+      editModal.classList.add("hidden");
+      document.getElementById("lightbox-modal").classList.add("hidden");
+      toastEl.classList.remove("show");
+      slideVisual.innerHTML = "";
+      slideTitle.textContent = "Hai!";
+      slideMessage.textContent = "";
+      slideActions.innerHTML = "";
+      document.getElementById("slides-editor-list").innerHTML = "";
+      document.getElementById("photo-editor-list").innerHTML = "";
+      document.getElementById("progress-fill").style.width = "0%";
+      document.getElementById("progress-text").textContent = "1 / " + appState.slides.length;
+      document.getElementById("popup-filename").textContent = "Pesan Spesial";
+
+      // Tombol galeri pojok kanan atas: hanya muncul jika sebelumnya sudah pernah dibuka
+      const gbtn = document.getElementById("btn-top-gallery");
+      let unlocked = false;
+      try { unlocked = localStorage.getItem(LS_UNLOCK) === "1"; } catch {}
+      if (unlocked) {
+        galleryUnlocked = true;
+        gbtn.classList.remove("hidden");
+      } else {
+        galleryUnlocked = false;
+        gbtn.classList.add("hidden");
+      }
+    }
+
+    (async function init() {
+      initUI();
+      await loadState();
+    })();
+  </script>
+</body>
+</html>
